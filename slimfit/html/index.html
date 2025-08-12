@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFlow - Complete Fitness Solution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mauve: '#CEBAF9',
+                        uranian: '#B9E4FF',
+                        sunset: '#E9C597',
+                        magnolia: '#F5F1FF',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -15px rgba(206, 186, 249, 0.3)',
+                        'soft-hover': '0 15px 40px -15px rgba(206, 186, 249, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F1FF;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #CEBAF9, #B9E4FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #CEBAF9, #B9E4FF);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(206, 186, 249, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(206, 186, 249, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(206, 186, 249, 0); }
+        }
+        .tab-active {
+            background-color: #CEBAF9;
+            color: white;
+        }
+        .workout-video {
+            aspect-ratio: 16/9;
+        }
+        
+        /* New Post Modal Styles */
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: #F5F1FF;
+            color: #CEBAF9;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        
+        .tag:hover {
+            background-color: #CEBAF9;
+            color: white;
+        }
+        
+        .tag.selected {
+            background-color: #CEBAF9;
+            color: white;
+            border-color: #CEBAF9;
+        }
+        
+        #new-post-modal {
+            backdrop-filter: blur(4px);
+        }
+        
+        #new-post-modal .bg-white {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Modern Navbar -->
+    <nav class="bg-white shadow-sm py-4 px-6 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center space-x-2">
+            <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center shadow-md">
+                <span class="text-white font-bold text-xl">FF</span>
+            </div>
+            <span class="text-xl font-bold gradient-text">FitFlow</span>
+        </div>
+        
+        <div class="hidden md:flex space-x-6 items-center">
+            <a href="#dashboard" class="text-gray-700 hover:text-mauve font-medium transition">Dashboard</a>
+            <a href="#workouts" class="text-gray-700 hover:text-mauve font-medium transition">Workouts</a>
+            <a href="#nutrition" class="text-gray-700 hover:text-mauve font-medium transition">Nutrition</a>
+            <a href="#progress" class="text-gray-700 hover:text-mauve font-medium transition">Progress</a>
+            <a href="#community" class="text-gray-700 hover:text-mauve font-medium transition">Community</a>
+            <a href="#personalized-plans" class="text-gray-700 hover:text-mauve font-medium transition">Personalized Plans</a>
+            <a href="#profile" class="text-gray-700 hover:text-mauve font-medium transition" id="profile-link-desktop">Profile</a>
+            <button class="px-5 py-2 bg-mauve text-white rounded-full font-medium hover:bg-opacity-90 transition shadow-sm ml-4" id="sign-in-btn-desktop">
+                Sign In
+            </button>
+        </div>
+        
+        <div class="flex items-center space-x-4 md:hidden">
+            <button class="px-3 py-1.5 bg-mauve text-white rounded-full text-sm font-medium" id="sign-in-btn-mobile">
+                Sign In
+            </button>
+            <button class="text-gray-700" id="mobile-menu-button">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute top-16 right-4 left-4 rounded-lg z-50 p-4">
+        <a href="#dashboard" class="block py-2 px-4 text-gray-700 hover:bg-magnolia rounded">Dashboard</a>
+        <a href="#workouts" class="block py-2 px-4 text-gray-700 hover:bg-magnolia rounded">Workouts</a>
+        <a href="#nutrition" class="block py-2 px-4 text-gray-700 hover:bg-magnolia rounded">Nutrition</a>
+        <a href="#progress" class="block py-2 px-4 text-gray-700 hover:bg-magnolia rounded">Progress</a>
+        <a href="#community" class="block py-2 px-4 text-gray-700 hover:bg-magnolia rounded">Community</a>
+        <a href="#personalized-plans" class="block py-2 px-4 text-gray-700 hover:bg-magnolia rounded">Personalized Plans</a>
+        <a href="#profile" class="block py-2 px-4 text-gray-700 hover:bg-magnolia rounded" id="profile-link-mobile">Profile</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page-section">
+            <!-- Welcome Section -->
+            <div class="relative rounded-2xl overflow-hidden mb-8">
+                <div class="w-full h-80 md:h-96 bg-gradient-to-r from-mauve to-uranian overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                         alt="Fitness background" 
+                         class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-40"></div>
+                </div>
+                <div class="absolute bottom-8 left-6 right-6">
+                    <div class="max-w-4xl mx-auto">
+                        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Hello Jane</h1>
+                        <p class="text-white opacity-90 text-lg mb-6">Start your fitness journey today with personalized workouts and tracking</p>
+                        <button class="px-8 py-3 bg-white text-mauve rounded-full font-bold hover:bg-opacity-90 transition shadow-lg pulse-animation flex items-center">
+                            Get Started
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white rounded-xl p-4 shadow-soft text-center">
+                    <p class="text-gray-500 text-sm">Workouts</p>
+                    <p class="text-2xl font-bold gradient-text">12</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-soft text-center">
+                    <p class="text-gray-500 text-sm">Calories</p>
+                    <p class="text-2xl font-bold text-sunset">869</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-soft text-center">
+                    <p class="text-gray-500 text-sm">Steps</p>
+                    <p class="text-2xl font-bold text-uranian">10,532</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-soft text-center">
+                    <p class="text-gray-500 text-sm">Sleep</p>
+                    <p class="text-2xl font-bold text-mauve">6h 24m</p>
+                </div>
+            </div>
+
+            <!-- Today's Workout -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft mb-8">
+                <h2 class="text-2xl font-bold gradient-text mb-6">Today's Workout</h2>
+                <div class="flex flex-col md:flex-row gap-6">
+                    <div class="md:w-1/3">
+                        <div class="workout-video bg-gray-100 rounded-xl overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                 alt="Workout" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                <button class="w-16 h-16 bg-white/80 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-mauve" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Full Body Functional</h3>
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="flex items-center text-sm text-gray-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-sunset" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                40 min
+                            </span>
+                            <span class="flex items-center text-sm text-gray-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-sunset" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                High intensity
+                            </span>
+                            <span class="flex items-center text-sm text-gray-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-sunset" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                </svg>
+                                26 exercises
+                            </span>
+                        </div>
+                        <p class="text-gray-600 mb-6">This full-body functional training session will improve your strength, mobility, and endurance with compound movements.</p>
+                        <div class="flex space-x-3">
+                            <button class="px-6 py-2 bg-mauve text-white rounded-full font-medium hover:bg-opacity-90 transition flex items-center">
+                                Start Now
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                            <button class="px-6 py-2 border border-mauve text-mauve rounded-full font-medium hover:bg-magnolia transition flex items-center">
+                                View Plan
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly Progress -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft mb-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold gradient-text">Weekly Progress</h2>
+                    <div class="flex space-x-2">
+                        <button class="px-3 py-1 bg-magnolia text-mauve rounded-full text-sm font-medium">Week</button>
+                        <button class="px-3 py-1 bg-mauve text-white rounded-full text-sm font-medium">Month</button>
+                        <button class="px-3 py-1 bg-magnolia text-mauve rounded-full text-sm font-medium">Year</button>
+                    </div>
+                </div>
+                <div class="h-64">
+                    <!-- Chart placeholder -->
+                    <div class="w-full h-full bg-gradient-to-b from-magnolia to-white rounded-lg flex items-end p-4">
+                        <div class="flex-1 flex items-end space-x-2">
+                            <div class="h-1/5 w-full bg-uranian/30 rounded-t"></div>
+                            <div class="h-2/5 w-full bg-uranian/50 rounded-t"></div>
+                            <div class="h-3/5 w-full bg-uranian/70 rounded-t"></div>
+                            <div class="h-4/5 w-full bg-uranian rounded-t"></div>
+                            <div class="h-full w-full bg-gradient-to-t from-mauve to-uranian rounded-t"></div>
+                            <div class="h-3/4 w-full bg-mauve rounded-t"></div>
+                            <div class="h-1/2 w-full bg-mauve/70 rounded-t"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-7 gap-2 mt-4 text-center text-xs text-gray-500">
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                    <div>Sun</div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft">
+                <h2 class="text-2xl font-bold gradient-text mb-6">Recent Activity</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start p-3 hover:bg-magnolia rounded-lg transition">
+                        <div class="w-10 h-10 rounded-full bg-uranian/20 flex items-center justify-center mr-4 mt-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-uranian" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-medium text-gray-800">Completed Full Body Workout</h3>
+                            <p class="text-sm text-gray-500">40 minutes • 320 calories burned</p>
+                        </div>
+                        <span class="text-sm text-gray-400">2h ago</span>
+                    </div>
+                    <div class="flex items-start p-3 hover:bg-magnolia rounded-lg transition">
+                        <div class="w-10 h-10 rounded-full bg-sunset/20 flex items-center justify-center mr-4 mt-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-sunset" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.636 18.364a9 9 0 010-12.728m12.728 0a9 9 0 010 12.728m-9.9-2.829a5 5 0 010-7.07m7.072 0a5 5 0 010 7.07M13 12a1 1 0 11-2 0 1 1 0 012 0z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-medium text-gray-800">Morning Meditation</h3>
+                            <p class="text-sm text-gray-500">15 minutes • Stress level reduced</p>
+                        </div>
+                        <span class="text-sm text-gray-400">5h ago</span>
+                    </div>
+                    <div class="flex items-start p-3 hover:bg-magnolia rounded-lg transition">
+                        <div class="w-10 h-10 rounded-full bg-mauve/20 flex items-center justify-center mr-4 mt-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-mauve" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-medium text-gray-800">Recorded Nutrition</h3>
+                            <p class="text-sm text-gray-500">1,850 calories • Balanced macros</p>
+                        </div>
+                        <span class="text-sm text-gray-400">Yesterday</span>
+                    </div>
+                </div>
+                <button class="w-full mt-6 py-2 text-mauve font-medium rounded-lg hover:bg-magnolia transition">
+                    View All Activity
+                </button>
+            </div>
+        </section>
+
+        <!-- Workouts Page -->
+        <section id="workouts" class="page-section hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold gradient-text">Workouts</h1>
+                <button class="px-4 py-2 bg-mauve text-white rounded-full font-medium hover:bg-opacity-90 transition shadow-sm flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                    </svg>
+                    New Plan
+                </button>
+            </div>
+
+            <!-- Workout Categories -->
+            <div class="mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Categories</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="#" class="bg-white rounded-xl p-4 shadow-soft hover:shadow-soft-hover transition text-center">
+                        <div class="w-16 h-16 bg-uranian/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-uranian" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-gray-800">HIIT</h3>
+                        <p class="text-sm text-gray-500">12 workouts</p>
+                    </a>
+                    <a href="#" class="bg-white rounded-xl p-4 shadow-soft hover:shadow-soft-hover transition text-center">
+                        <div class="w-16 h-16 bg-mauve/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-mauve" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-gray-800">Strength</h3>
+                        <p class="text-sm text-gray-500">8 workouts</p>
+                    </a>
+                    <a href="#" class="bg-white rounded-xl p-4 shadow-soft hover:shadow-soft-hover transition text-center">
+                        <div class="w-16 h-16 bg-sunset/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-sunset" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-gray-800">Yoga</h3>
+                        <p class="text-sm text-gray-500">15 workouts</p>
+                    </a>
+                    <a href="#" class="bg-white rounded-xl p-4 shadow-soft hover:shadow-soft-hover transition text-center">
+                        <div class="w-16 h-16 bg-uranian/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-uranian" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-gray-800">Cardio</h3>
+                        <p class="text-sm text-gray-500">7 workouts</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Workout Plans -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">Your Plans</h2>
+                    <button class="text-mauve font-medium text-sm">View All</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Plan 1 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-hover transition">
+                        <div class="h-40 bg-gradient-to-r from-mauve to-uranian relative">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                 alt="Workout" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-white/90 text-mauve px-3 py-1 rounded-full text-xs font-bold">
+                                3/5 days
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1">Beginner Strength</h3>
+                            <p class="text-gray-500 text-sm mb-4">Build foundational strength with this 5-day plan</p>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-sunset" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span class="text-sm text-gray-600">30-45 min/day</span>
+                                </div>
+                                <button class="text-mauve font-medium text-sm">Continue →</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Plan 2 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-hover transition">
+                        <div class="h-40 bg-gradient-to-r from-sunset to-mauve relative">
+                            <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                 alt="Workout" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-white/90 text-mauve px-3 py-1 rounded-full text-xs font-bold">
+                                1/7 days
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1">Morning Yoga Flow</h3>
+                            <p class="text-gray-500 text-sm mb-4">7-day yoga challenge for flexibility</p>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-sunset" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span class="text-sm text-gray-600">20-30 min/day</span>
+                                </div>
+                                <button class="text-mauve font-medium text-sm">Start →</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Plan 3 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-hover transition">
+                        <div class="h-40 bg-gradient-to-r from-uranian to-mauve relative">
+                            <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                 alt="Workout" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-white/90 text-mauve px-3 py-1 rounded-full text-xs font-bold">
+                                Completed
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1">4-Week HIIT Challenge</h3>
+                            <p class="text-gray-500 text-sm mb-4">High intensity fat burning program</p>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-sunset" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span class="text-sm text-gray-600">20-40 min/day</span>
+                                </div>
+                                <button class="text-mauve font-medium text-sm">Repeat →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popular Workouts -->
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">Popular Workouts</h2>
+                    <button class="text-mauve font-medium text-sm">View All</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Workout 1 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-hover transition">
+                        <div class="h-40 relative">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                 alt="Workout" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-white font-bold">
+                                4.8 ★ (124)
+                            </div>
+                            <div class="absolute top-4 right-4 bg-mauve text-white px-2 py-1 rounded-full text-xs font-bold">
+                                NEW
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1">Tabata Fat Burner</h3>
+                            <p class="text-gray-500 text-sm mb-4">20 min • HIIT • Full Body</p>
+                            <button class="w-full py-2 bg-magnolia text-mauve rounded-lg font-medium hover:bg-mauve hover:text-white transition">
+                                Add to Plan
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Workout 2 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-hover transition">
+                        <div class="h-40 relative">
+                            <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                 alt="Workout" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-white font-bold">
+                                4.9 ★ (89)
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1">Sunrise Yoga</h3>
+                            <p class="text-gray-500 text-sm mb-4">30 min • Yoga • Morning</p>
+                            <button class="w-full py-2 bg-magnolia text-mauve rounded-lg font-medium hover:bg-mauve hover:text-white transition">
+                                Add to Plan
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Workout 3 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-hover transition">
+                        <div class="h-40 relative">
+                            <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                 alt="Workout" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-white font-bold">
+                                4.7 ★ (156)
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1">Core Crusher</h3>
+                            <p class="text-gray-500 text-sm mb-4">25 min • Strength • Core</p>
+                            <button class="w-full py-2 bg-magnolia text-mauve rounded-lg font-medium hover:bg-mauve hover:text-white transition">
+                                Add to Plan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nutrition Page -->
+        <section id="nutrition" class="page-section hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold gradient-text">Nutrition</h1>
+                <button class="px-4 py-2 bg-mauve text-white rounded-full font-medium hover:bg-opacity-90 transition shadow-sm flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                    </svg>
+                    Add Meal
+                </button>
+            </div>
+
+            <!-- Daily Nutrition -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft mb-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold gradient-text">Today's Nutrition</h2>
+                    <div class="text-gray-500">Wed, Sep 1</div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-magnolia rounded-xl p-4 text-center">
+                        <p class="text-gray-500 text-sm mb-1">Calories</p>
+                        <p class="text-2xl font-bold text-mauve">1,450</p>
+                        <p class="text-xs text-gray-500">of 1,850 goal</p>
+                        <div class="mt-2 h-1 bg-gray-200 rounded-full">
+                            <div class="h-1 bg-mauve rounded-full" style="width: 78%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-4 text-center">
+                        <p class="text-gray-500 text-sm mb-1">Protein</p>
+                        <p class="text-2xl font-bold text-uranian">98g</p>
+                        <p class="text-xs text-gray-500">of 120g goal</p>
+                        <div class="mt-2 h-1 bg-gray-200 rounded-full">
+                            <div class="h-1 bg-uranian rounded-full" style="width: 82%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-4 text-center">
+                        <p class="text-gray-500 text-sm mb-1">Carbs</p>
+                        <p class="text-2xl font-bold text-sunset">145g</p>
+                        <p class="text-xs text-gray-500">of 200g goal</p>
+                        <div class="mt-2 h-1 bg-gray-200 rounded-full">
+                            <div class="h-1 bg-sunset rounded-full" style="width: 73%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-4 text-center">
+                        <p class="text-gray-500 text-sm mb-1">Fat</p>
+                        <p class="text-2xl font-bold text-mauve">52g</p>
+                        <p class="text-xs text-gray-500">of 65g goal</p>
+                        <div class="mt-2 h-1 bg-gray-200 rounded-full">
+                            <div class="h-1 bg-mauve rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="h-64">
+                    <!-- Nutrition chart placeholder -->
+                    <div class="w-full h-full bg-gradient-to-b from-magnolia to-white rounded-lg flex items-end p-4">
+                        <div class="flex-1 flex items-end space-x-2">
+                            <div class="h-1/4 w-full bg-mauve/30 rounded-t"></div>
+                            <div class="h-1/2 w-full bg-mauve/50 rounded-t"></div>
+                            <div class="h-3/4 w-full bg-mauve/70 rounded-t"></div>
+                            <div class="h-full w-full bg-mauve rounded-t"></div>
+                            <div class="h-2/3 w-full bg-uranian rounded-t"></div>
+                            <div class="h-1/3 w-full bg-sunset rounded-t"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meals Today -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft mb-8">
+                <h2 class="text-2xl font-bold gradient-text mb-6">Meals Today</h2>
+                
+                <div class="space-y-6">
+                    <!-- Meal 1 -->
+                    <div class="flex flex-col md:flex-row gap-4 p-4 hover:bg-magnolia rounded-lg transition">
+                        <div class="md:w-1/4">
+                            <div class="aspect-square bg-gray-100 rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                     alt="Breakfast" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="md:w-3/4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-lg">Avocado Toast</h3>
+                                <span class="bg-magnolia text-mauve px-2 py-1 rounded-full text-xs font-medium">Breakfast</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Whole grain toast with avocado, cherry tomatoes, and poached eggs</p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-magnolia text-mauve rounded-full text-xs">420 cal</span>
+                                <span class="px-2 py-1 bg-magnolia text-uranian rounded-full text-xs">18g protein</span>
+                                <span class="px-2 py-1 bg-magnolia text-sunset rounded-full text-xs">35g carbs</span>
+                                <span class="px-2 py-1 bg-magnolia text-mauve rounded-full text-xs">22g fat</span>
+                            </div>
+                            <div class="flex space-x-3">
+                                <button class="text-mauve font-medium text-sm flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                                    </svg>
+                                    Edit
+                                </button>
+                                <button class="text-gray-500 font-medium text-sm flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                                    </svg>
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Meal 2 -->
+                    <div class="flex flex-col md:flex-row gap-4 p-4 hover:bg-magnolia rounded-lg transition">
+                        <div class="md:w-1/4">
+                            <div class="aspect-square bg-gray-100 rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                     alt="Lunch" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="md:w-3/4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-lg">Quinoa Salad</h3>
+                                <span class="bg-magnolia text-mauve px-2 py-1 rounded-full text-xs font-medium">Lunch</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Quinoa with chickpeas, cucumber, cherry tomatoes, and lemon dressing</p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-magnolia text-mauve rounded-full text-xs">380 cal</span>
+                                <span class="px-2 py-1 bg-magnolia text-uranian rounded-full text-xs">15g protein</span>
+                                <span class="px-2 py-1 bg-magnolia text-sunset rounded-full text-xs">45g carbs</span>
+                                <span class="px-2 py-1 bg-magnolia text-mauve rounded-full text-xs">12g fat</span>
+                            </div>
+                            <div class="flex space-x-3">
+                                <button class="text-mauve font-medium text-sm flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                                    </svg>
+                                    Edit
+                                </button>
+                                <button class="text-gray-500 font-medium text-sm flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                                    </svg>
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Meal 3 -->
+                    <div class="flex flex-col md:flex-row gap-4 p-4 hover:bg-magnolia rounded-lg transition">
+                        <div class="md:w-1/4">
+                            <div class="aspect-square bg-gray-100 rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                     alt="Dinner" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="md:w-3/4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-lg">Grilled Salmon</h3>
+                                <span class="bg-magnolia text-mauve px-2 py-1 rounded-full text-xs font-medium">Dinner</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Grilled salmon with roasted vegetables and sweet potato mash</p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-magnolia text-mauve rounded-full text-xs">520 cal</span>
+                                <span class="px-2 py-1 bg-magnolia text-uranian rounded-full text-xs">42g protein</span>
+                                <span class="px-2 py-1 bg-magnolia text-sunset rounded-full text-xs">35g carbs</span>
+                                <span class="px-2 py-1 bg-magnolia text-mauve rounded-full text-xs">25g fat</span>
+                            </div>
+                            <div class="flex space-x-3">
+                                <button class="text-mauve font-medium text-sm flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                                    </svg>
+                                    Edit
+                                </button>
+                                <button class="text-gray-500 font-medium text-sm flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                                    </svg>
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="w-full mt-4 py-3 border-2 border-dashed border-gray-300 rounded-xl text-gray-500 hover:border-mauve hover:text-mauve transition flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                    </svg>
+                    Add Another Meal
+                </button>
+            </div>
+
+            <!-- Recipe Ideas -->
+            <div>
+                <h2 class="text-2xl font-bold gradient-text mb-6">Recipe Ideas</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Recipe 1 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-hover transition">
+                        <div class="h-48 relative">
+                            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                 alt="Recipe" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-white font-bold">
+                                15 min
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1">Protein Pancakes</h3>
+                            <p class="text-gray-500 text-sm mb-4">High protein breakfast option</p>
+                            <button class="w-full py-2 bg-magnolia text-mauve rounded-lg font-medium hover:bg-mauve hover:text-white transition">
+                                View Recipe
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Recipe 2 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-hover transition">
+                        <div class="h-48 relative">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                 alt="Recipe" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-white font-bold">
+                                25 min
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1">Buddha Bowl</h3>
+                            <p class="text-gray-500 text-sm mb-4">Vegan protein packed meal</p>
+                            <button class="w-full py-2 bg-magnolia text-mauve rounded-lg font-medium hover:bg-mauve hover:text-white transition">
+                                View Recipe
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Recipe 3 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-hover transition">
+                        <div class="h-48 relative">
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                 alt="Recipe" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-white font-bold">
+                                30 min
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1">Mediterranean Fish</h3>
+                            <p class="text-gray-500 text-sm mb-4">Healthy omega-3 rich dinner</p>
+                            <button class="w-full py-2 bg-magnolia text-mauve rounded-lg font-medium hover:bg-mauve hover:text-white transition">
+                                View Recipe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Page -->
+        <section id="progress" class="page-section hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold gradient-text">Your Progress</h1>
+                <div class="flex space-x-2">
+                    <button class="px-4 py-2 bg-magnolia text-mauve rounded-full font-medium hover:bg-mauve hover:text-white transition">
+                        Export Data
+                    </button>
+                    <button class="px-4 py-2 bg-mauve text-white rounded-full font-medium hover:bg-opacity-90 transition shadow-sm">
+                        Share
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Overview -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft mb-8">
+                <h2 class="text-2xl font-bold gradient-text mb-6">Overview</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-magnolia rounded-xl p-5 text-center">
+                        <p class="text-gray-500 text-sm mb-1">Current Streak</p>
+                        <p class="text-3xl font-bold text-mauve">12 days</p>
+                        <div class="mt-4 flex justify-center">
+                            <div class="flex space-x-1">
+                                <div class="w-3 h-3 bg-mauve rounded-full"></div>
+                                <div class="w-3 h-3 bg-mauve rounded-full"></div>
+                                <div class="w-3 h-3 bg-mauve rounded-full"></div>
+                                <div class="w-3 h-3 bg-mauve rounded-full"></div>
+                                <div class="w-3 h-3 bg-mauve rounded-full"></div>
+                                <div class="w-3 h-3 bg-mauve rounded-full"></div>
+                                <div class="w-3 h-3 bg-mauve rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-5 text-center">
+                        <p class="text-gray-500 text-sm mb-1">Workouts Completed</p>
+                        <p class="text-3xl font-bold text-uranian">24</p>
+                        <div class="mt-4">
+                            <div class="h-2 bg-gray-200 rounded-full">
+                                <div class="h-2 bg-uranian rounded-full" style="width: 65%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">65% of monthly goal</p>
+                        </div>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-5 text-center">
+                        <p class="text-gray-500 text-sm mb-1">Total Calories Burned</p>
+                        <p class="text-3xl font-bold text-sunset">12,450</p>
+                        <div class="mt-4">
+                            <div class="h-2 bg-gray-200 rounded-full">
+                                <div class="h-2 bg-sunset rounded-full" style="width: 42%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Equivalent to 3.5 lbs</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="h-96 mb-6">
+                    <!-- Progress chart placeholder -->
+                    <div class="w-full h-full bg-gradient-to-b from-magnolia to-white rounded-lg p-4">
+                        <div class="flex items-end h-full space-x-2">
+                            <div class="flex-1 h-3/4 bg-gradient-to-t from-mauve to-uranian rounded-t"></div>
+                            <div class="flex-1 h-1/2 bg-gradient-to-t from-mauve to-uranian rounded-t"></div>
+                            <div class="flex-1 h-5/6 bg-gradient-to-t from-mauve to-uranian rounded-t"></div>
+                            <div class="flex-1 h-2/3 bg-gradient-to-t from-mauve to-uranian rounded-t"></div>
+                            <div class="flex-1 h-full bg-gradient-to-t from-mauve to-uranian rounded-t"></div>
+                            <div class="flex-1 h-3/4 bg-gradient-to-t from-mauve to-uranian rounded-t"></div>
+                            <div class="flex-1 h-1/2 bg-gradient-to-t from-mauve to-uranian rounded-t"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-7 gap-2 text-center text-xs text-gray-500">
+                    <div>1 Sep</div>
+                    <div>8 Sep</div>
+                    <div>15 Sep</div>
+                    <div>22 Sep</div>
+                    <div>29 Sep</div>
+                    <div>6 Oct</div>
+                    <div>13 Oct</div>
+                </div>
+            </div>
+
+            <!-- Body Measurements -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft mb-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold gradient-text">Body Measurements</h2>
+                    <button class="text-mauve font-medium text-sm flex items-center">
+                        Add New
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-magnolia rounded-xl p-4">
+                        <p class="text-gray-500 text-sm mb-1">Weight</p>
+                        <p class="text-2xl font-bold text-mauve">68.5 kg</p>
+                        <div class="flex items-center mt-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                            <span class="text-xs text-green-500 ml-1">1.2 kg down</span>
+                        </div>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-4">
+                        <p class="text-gray-500 text-sm mb-1">Body Fat</p>
+                        <p class="text-2xl font-bold text-uranian">22.4%</p>
+                        <div class="flex items-center mt-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                            <span class="text-xs text-green-500 ml-1">0.8% down</span>
+                        </div>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-4">
+                        <p class="text-gray-500 text-sm mb-1">Muscle Mass</p>
+                        <p class="text-2xl font-bold text-sunset">28.1 kg</p>
+                        <div class="flex items-center mt-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                            <span class="text-xs text-green-500 ml-1">0.5 kg up</span>
+                        </div>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-4">
+                        <p class="text-gray-500 text-sm mb-1">BMI</p>
+                        <p class="text-2xl font-bold text-mauve">22.1</p>
+                        <div class="flex items-center mt-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14" />
+                            </svg>
+                            <span class="text-xs text-gray-500 ml-1">No change</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="h-64">
+                    <!-- Measurements chart placeholder -->
+                    <div class="w-full h-full bg-gradient-to-b from-magnolia to-white rounded-lg p-4 flex">
+                        <div class="flex-1 flex items-end space-x-1">
+                            <div class="h-1/4 w-full bg-mauve/30 rounded-t"></div>
+                            <div class="h-1/2 w-full bg-mauve/50 rounded-t"></div>
+                            <div class="h-3/4 w-full bg-mauve/70 rounded-t"></div>
+                            <div class="h-full w-full bg-mauve rounded-t"></div>
+                        </div>
+                        <div class="flex-1 flex items-end space-x-1">
+                            <div class="h-1/3 w-full bg-uranian/30 rounded-t"></div>
+                            <div class="h-2/3 w-full bg-uranian/50 rounded-t"></div>
+                            <div class="h-5/6 w-full bg-uranian/70 rounded-t"></div>
+                            <div class="h-full w-full bg-uranian rounded-t"></div>
+                        </div>
+                        <div class="flex-1 flex items-end space-x-1">
+                            <div class="h-1/2 w-full bg-sunset/30 rounded-t"></div>
+                            <div class="h-3/4 w-full bg-sunset/50 rounded-t"></div>
+                            <div class="h-5/6 w-full bg-sunset/70 rounded-t"></div>
+                            <div class="h-full w-full bg-sunset rounded-t"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft">
+                <h2 class="text-2xl font-bold gradient-text mb-6">Achievements</h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-magnolia rounded-xl p-4 text-center">
+                        <div class="w-16 h-16 bg-mauve/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-mauve" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-gray-800">First Workout</h3>
+                        <p class="text-xs text-gray-500">Completed on 12 Aug</p>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-4 text-center">
+                        <div class="w-16 h-16 bg-uranian/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-uranian" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-gray-800">5-Day Streak</h3>
+                        <p class="text-xs text-gray-500">Completed on 20 Aug</p>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-4 text-center">
+                        <div class="w-16 h-16 bg-sunset/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-sunset" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-gray-800">10 Workouts</h3>
+                        <p class="text-xs text-gray-500">Completed on 5 Sep</p>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-4 text-center relative">
+                        <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-gray-800">Half Marathon</h3>
+                        <p class="text-xs text-gray-500">5 workouts to go</p>
+                        <div class="absolute top-4 right-4 w-3 h-3 bg-gray-400 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Page -->
+        <section id="community" class="page-section hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold gradient-text">Community</h1>
+                <div class="flex space-x-3">
+                    <a href="community.html" class="px-4 py-2 bg-uranian text-white rounded-full font-medium hover:bg-opacity-90 transition shadow-sm flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" />
+                        </svg>
+                        Go to SMS Pro
+                    </a>
+                    <button class="px-4 py-2 bg-mauve text-white rounded-full font-medium hover:bg-opacity-90 transition shadow-sm flex items-center" onclick="showNewPostModal()">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                        </svg>
+                        New Post
+                    </button>
+                </div>
+            </div>
+
+            <!-- SMS Pro Platform Introduction -->
+            <div class="bg-gradient-to-r from-uranian to-mauve rounded-2xl p-8 shadow-soft mb-8 text-white">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4">SMS Pro Business Platform</h2>
+                        <p class="text-lg mb-6 opacity-90">Connect with our powerful business messaging platform for sending bulk SMS messages, managing contacts, and tracking delivery status.</p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a href="community.html" class="px-6 py-3 bg-white text-uranian rounded-full font-bold hover:bg-opacity-90 transition shadow-lg flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" />
+                                </svg>
+                                Launch SMS Pro
+                            </a>
+                            <button class="px-6 py-3 border-2 border-white text-white rounded-full font-bold hover:bg-white hover:text-uranian transition">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Groups -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft mb-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold gradient-text">Featured Groups</h2>
+                    <button class="text-mauve font-medium text-sm">View All</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <a href="#" class="bg-magnolia rounded-xl p-4 hover:shadow-soft-hover transition">
+                        <div class="w-16 h-16 bg-mauve/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-mauve" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-center text-gray-800">Yoga Lovers</h3>
+                        <p class="text-xs text-center text-gray-500">1,245 members</p>
+                    </a>
+                    <a href="#" class="bg-magnolia rounded-xl p-4 hover:shadow-soft-hover transition">
+                        <div class="w-16 h-16 bg-uranian/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-uranian" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-center text-gray-800">Runners Club</h3>
+                        <p class="text-xs text-center text-gray-500">892 members</p>
+                    </a>
+                    <a href="#" class="bg-magnolia rounded-xl p-4 hover:shadow-soft-hover transition">
+                        <div class="w-16 h-16 bg-sunset/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-sunset" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-center text-gray-800">Vegan Fitness</h3>
+                        <p class="text-xs text-center text-gray-500">1,532 members</p>
+                    </a>
+                    <a href="#" class="bg-magnolia rounded-xl p-4 hover:shadow-soft-hover transition">
+                        <div class="w-16 h-16 bg-mauve/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-mauve" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-center text-gray-800">Weight Loss</h3>
+                        <p class="text-xs text-center text-gray-500">2,145 members</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Posts -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft mb-8">
+                <h2 class="text-2xl font-bold gradient-text mb-6">Recent Posts</h2>
+                
+                <div class="space-y-6">
+                    <!-- Post 1 -->
+                    <div class="flex flex-col md:flex-row gap-4 p-4 hover:bg-magnolia rounded-lg transition">
+                        <div class="md:w-1/6">
+                            <div class="w-16 h-16 rounded-full overflow-hidden bg-gray-200">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" 
+                                     alt="User" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="md:w-5/6">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h3 class="font-bold">Sarah Johnson</h3>
+                                    <p class="text-gray-500 text-sm">2 hours ago</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M6 10a2 2 0 11-4 0 2 2 0 014 0zM12 10a2 2 0 11-4 0 2 2 0 014 0zM16 12a2 2 0 100-4 2 2 0 000 4z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="text-gray-700 mb-3">Just completed the 30-day yoga challenge! Feeling so much more flexible and centered. Who's joining me for the next round?</p>
+                            <div class="flex space-x-4">
+                                <button class="flex items-center text-gray-500 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                                    </svg>
+                                    24
+                                </button>
+                                <button class="flex items-center text-gray-500 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                    </svg>
+                                    8
+                                </button>
+                                <button class="flex items-center text-gray-500 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                    </svg>
+                                    Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Post 2 -->
+                    <div class="flex flex-col md:flex-row gap-4 p-4 hover:bg-magnolia rounded-lg transition">
+                        <div class="md:w-1/6">
+                            <div class="w-16 h-16 rounded-full overflow-hidden bg-gray-200">
+                                <img src="https://randomuser.me/api/portraits/men/45.jpg" 
+                                     alt="User" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="md:w-5/6">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h3 class="font-bold">Michael Chen</h3>
+                                    <p class="text-gray-500 text-sm">5 hours ago</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M6 10a2 2 0 11-4 0 2 2 0 014 0zM12 10a2 2 0 11-4 0 2 2 0 014 0zM16 12a2 2 0 100-4 2 2 0 000 4z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="text-gray-700 mb-3">Sharing my progress after 3 months of strength training. Went from 50kg to 60kg bench press! Consistency is key 💪</p>
+                            <div class="mb-3">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                     alt="Progress" 
+                                     class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                            <div class="flex space-x-4">
+                                <button class="flex items-center text-gray-500 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                                    </svg>
+                                    42
+                                </button>
+                                <button class="flex items-center text-gray-500 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                    </svg>
+                                    15
+                                </button>
+                                <button class="flex items-center text-gray-500 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                    </svg>
+                                    Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Post 3 -->
+                    <div class="flex flex-col md:flex-row gap-4 p-4 hover:bg-magnolia rounded-lg transition">
+                        <div class="md:w-1/6">
+                            <div class="w-16 h-16 rounded-full overflow-hidden bg-gray-200">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" 
+                                     alt="User" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="md:w-5/6">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h3 class="font-bold">Emma Rodriguez</h3>
+                                    <p class="text-gray-500 text-sm">1 day ago</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M6 10a2 2 0 11-4 0 2 2 0 014 0zM12 10a2 2 0 11-4 0 2 2 0 014 0zM16 12a2 2 0 100-4 2 2 0 000 4z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="text-gray-700 mb-3">Does anyone have recommendations for good running shoes for flat feet? I'm training for my first 10k and need proper support.</p>
+                            <div class="flex space-x-4">
+                                <button class="flex items-center text-gray-500 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                                    </svg>
+                                    7
+                                </button>
+                                <button class="flex items-center text-gray-500 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                    </svg>
+                                    12
+                                </button>
+                                <button class="flex items-center text-gray-500 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                    </svg>
+                                    Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="w-full mt-6 py-3 border border-gray-200 rounded-xl text-mauve font-medium hover:bg-magnolia transition">
+                    Load More Posts
+                </button>
+            </div>
+
+            <!-- Friends Activity -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft">
+                <h2 class="text-2xl font-bold gradient-text mb-6">Friends Activity</h2>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center p-3 hover:bg-magnolia rounded-lg transition">
+                        <div class="w-12 h-12 rounded-full overflow-hidden bg-gray-200 mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" 
+                                 alt="Friend" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-medium text-gray-800">Jessica completed "Morning Yoga Flow"</h3>
+                            <p class="text-sm text-gray-500">25 minutes • 120 calories</p>
+                        </div>
+                        <span class="text-sm text-gray-400">1h ago</span>
+                    </div>
+                    <div class="flex items-center p-3 hover:bg-magnolia rounded-lg transition">
+                        <div class="w-12 h-12 rounded-full overflow-hidden bg-gray-200 mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" 
+                                 alt="Friend" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-medium text-gray-800">David set a new record: 5km in 22:45</h3>
+                            <p class="text-sm text-gray-500">Running • 320 calories</p>
+                        </div>
+                        <span class="text-sm text-gray-400">3h ago</span>
+                    </div>
+                    <div class="flex items-center p-3 hover:bg-magnolia rounded-lg transition">
+                        <div class="w-12 h-12 rounded-full overflow-hidden bg-gray-200 mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/76.jpg" 
+                                 alt="Friend" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-medium text-gray-800">Sophia joined the "30-Day Plank Challenge"</h3>
+                            <p class="text-sm text-gray-500">Strength training</p>
+                        </div>
+                        <span class="text-sm text-gray-400">5h ago</span>
+                    </div>
+                </div>
+                
+                <button class="w-full mt-6 py-2 text-mauve font-medium rounded-lg hover:bg-magnolia transition">
+                    View All Activity
+                </button>
+            </div>
+        </section>
+
+        <!-- New Post Modal -->
+        <div id="new-post-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-2xl font-bold gradient-text">Create New Post</h2>
+                        <button onclick="hideNewPostModal()" class="text-gray-400 hover:text-gray-600 text-2xl font-bold">
+                            ×
+                        </button>
+                    </div>
+                </div>
+                
+                <form id="new-post-form" class="p-6">
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Post Content</label>
+                        <textarea 
+                            id="post-content" 
+                            rows="6" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mauve focus:border-transparent resize-none"
+                            placeholder="Share your fitness journey, ask questions, or motivate others..."
+                            maxlength="500"
+                        ></textarea>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-sm text-gray-500">What's on your mind?</span>
+                            <span id="char-count" class="text-sm text-gray-500">0/500</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Post Type</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-mauve">
+                                <input type="radio" name="post-type" value="motivation" class="mr-2 text-mauve" checked>
+                                <span>💪 Motivation</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-mauve">
+                                <input type="radio" name="post-type" value="question" class="mr-2 text-mauve">
+                                <span>❓ Question</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-mauve">
+                                <input type="radio" name="post-type" value="achievement" class="mr-2 text-mauve">
+                                <span>🏆 Achievement</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-mauve">
+                                <input type="radio" name="post-type" value="tip" class="mr-2 text-mauve">
+                                <span>💡 Tip</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Add Image (Optional)</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-mauve transition-colors">
+                            <input type="file" id="post-image" accept="image/*" class="hidden" onchange="previewImage(this)">
+                            <label for="post-image" class="cursor-pointer">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                </svg>
+                                <p class="text-gray-600">Click to upload an image</p>
+                                <p class="text-sm text-gray-500">PNG, JPG up to 5MB</p>
+                            </label>
+                        </div>
+                        <div id="image-preview" class="hidden mt-3">
+                            <img id="preview-img" class="w-full h-48 object-cover rounded-lg">
+                            <button type="button" onclick="removeImage()" class="mt-2 text-red-500 hover:text-red-700 text-sm">Remove Image</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Tags (Optional)</label>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag" onclick="toggleTag(this)">#fitness</span>
+                            <span class="tag" onclick="toggleTag(this)">#workout</span>
+                            <span class="tag" onclick="toggleTag(this)">#motivation</span>
+                            <span class="tag" onclick="toggleTag(this)">#health</span>
+                            <span class="tag" onclick="toggleTag(this)">#nutrition</span>
+                            <span class="tag" onclick="toggleTag(this)">#yoga</span>
+                            <span class="tag" onclick="toggleTag(this)">#running</span>
+                            <span class="tag" onclick="toggleTag(this)">#strength</span>
+                        </div>
+                        <input type="text" id="custom-tags" class="mt-2 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mauve focus:border-transparent" placeholder="Add custom tags...">
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" onclick="hideNewPostModal()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-6 py-2 bg-mauve text-white rounded-lg hover:bg-opacity-90 transition flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                            </svg>
+                            Post
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Personalized Plans Page -->
+        <section id="personalized-plans" class="page-section hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold gradient-text">Get Your Personalized Plans</h1>
+            </div>
+
+            <!-- Information Form -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft mb-8">
+                <h2 class="text-2xl font-bold gradient-text mb-6">Tell Us About Yourself</h2>
+                
+                <form id="planForm" class="space-y-6">
+                    <!-- Personal Information -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Age</label>
+                            <input type="number" name="age" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mauve focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Gender</label>
+                            <select name="gender" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mauve focus:border-transparent" required>
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Height (cm)</label>
+                            <input type="number" name="height" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mauve focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Weight (kg)</label>
+                            <input type="number" name="weight" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mauve focus:border-transparent" required>
+                        </div>
+                    </div>
+
+                    <!-- Fitness Goals -->
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Primary Goal</label>
+                        <select name="goal" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mauve focus:border-transparent" required>
+                            <option value="">Select your goal</option>
+                            <option value="weight-loss">Weight Loss</option>
+                            <option value="muscle-gain">Muscle Gain</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="fitness">General Fitness</option>
+                        </select>
+                    </div>
+
+                    <!-- Activity Level -->
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Activity Level</label>
+                        <select name="activity" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mauve focus:border-transparent" required>
+                            <option value="">Select activity level</option>
+                            <option value="sedentary">Sedentary (little or no exercise)</option>
+                            <option value="light">Lightly active (light exercise 1-3 days/week)</option>
+                            <option value="moderate">Moderately active (moderate exercise 3-5 days/week)</option>
+                            <option value="very">Very active (hard exercise 6-7 days/week)</option>
+                            <option value="extra">Extra active (very hard exercise & physical job)</option>
+                        </select>
+                    </div>
+
+                    <!-- Dietary Preferences -->
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Dietary Preferences</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="diet" value="vegetarian" class="rounded text-mauve focus:ring-mauve">
+                                <span>Vegetarian</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="diet" value="vegan" class="rounded text-mauve focus:ring-mauve">
+                                <span>Vegan</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="diet" value="gluten-free" class="rounded text-mauve focus:ring-mauve">
+                                <span>Gluten Free</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="diet" value="dairy-free" class="rounded text-mauve focus:ring-mauve">
+                                <span>Dairy Free</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Allergies and Restrictions -->
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Allergies or Food Restrictions</label>
+                        <textarea name="allergies" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mauve focus:border-transparent" rows="3" placeholder="List any food allergies or restrictions..."></textarea>
+                    </div>
+
+                    <!-- Workout Preferences -->
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Preferred Workout Types</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="workout" value="strength" class="rounded text-mauve focus:ring-mauve">
+                                <span>Strength Training</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="workout" value="cardio" class="rounded text-mauve focus:ring-mauve">
+                                <span>Cardio</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="workout" value="yoga" class="rounded text-mauve focus:ring-mauve">
+                                <span>Yoga</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="workout" value="hiit" class="rounded text-mauve focus:ring-mauve">
+                                <span>HIIT</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Available Equipment -->
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Available Equipment</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="equipment" value="none" class="rounded text-mauve focus:ring-mauve">
+                                <span>None</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="equipment" value="dumbbells" class="rounded text-mauve focus:ring-mauve">
+                                <span>Dumbbells</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="equipment" value="resistance-bands" class="rounded text-mauve focus:ring-mauve">
+                                <span>Resistance Bands</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="equipment" value="full-gym" class="rounded text-mauve focus:ring-mauve">
+                                <span>Full Gym Access</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Diet Preferences -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-3">Diet Preferences</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="diet" value="vegetarian" class="rounded text-mauve focus:ring-mauve">
+                                <span>Vegetarian</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="diet" value="vegan" class="rounded text-mauve focus:ring-mauve">
+                                <span>Vegan</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="diet" value="keto" class="rounded text-mauve focus:ring-mauve">
+                                <span>Keto</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="diet" value="paleo" class="rounded text-mauve focus:ring-mauve">
+                                <span>Paleo</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Meal Preferences -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-3">Meal Preferences</h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Meals per Day</label>
+                                <select name="meals_per_day" class="w-full rounded-lg border-gray-300 focus:border-mauve focus:ring-mauve">
+                                    <option value="3">3 meals</option>
+                                    <option value="4">4 meals</option>
+                                    <option value="5">5 meals</option>
+                                    <option value="6">6 meals</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Cooking Time Preference</label>
+                                <select name="cooking_time" class="w-full rounded-lg border-gray-300 focus:border-mauve focus:ring-mauve">
+                                    <option value="quick">Quick (15-30 min)</option>
+                                    <option value="medium">Medium (30-60 min)</option>
+                                    <option value="elaborate">Elaborate (60+ min)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Allergies and Restrictions -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-3">Allergies & Restrictions</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="allergies" value="nuts" class="rounded text-mauve focus:ring-mauve">
+                                <span>Nuts</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="allergies" value="dairy" class="rounded text-mauve focus:ring-mauve">
+                                <span>Dairy</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="allergies" value="gluten" class="rounded text-mauve focus:ring-mauve">
+                                <span>Gluten</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="allergies" value="shellfish" class="rounded text-mauve focus:ring-mauve">
+                                <span>Shellfish</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-mauve text-white rounded-lg font-medium hover:bg-opacity-90 transition shadow-lg flex items-center justify-center">
+                        <span>Generate My Personalized Plan</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Generated Plans (Initially Hidden) -->
+            <div id="generatedPlans" class="hidden">
+                <!-- Nutrition Plan -->
+                <div class="bg-white rounded-2xl p-6 shadow-soft mb-8">
+                    <h2 class="text-2xl font-bold gradient-text mb-6">Your Personalized Nutrition Plan</h2>
+                    <div id="nutritionPlan" class="space-y-6">
+                        <!-- Plan content will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <!-- Workout Plan -->
+                <div class="bg-white rounded-2xl p-6 shadow-soft">
+                    <h2 class="text-2xl font-bold gradient-text mb-6">Your Personalized Workout Plan</h2>
+                    <div id="workoutPlan" class="space-y-6">
+                        <!-- Plan content will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sign In Page -->
+        <section id="sign-in" class="page-section hidden flex items-center justify-center min-h-[60vh]">
+            <div class="bg-white rounded-2xl shadow-soft p-8 max-w-md w-full">
+                <h2 class="text-3xl font-bold gradient-text mb-6 text-center">Sign In to FitFlow</h2>
+                <form id="signInForm" class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Email</label>
+                        <input type="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mauve focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Password</label>
+                        <input type="password" name="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mauve focus:border-transparent" required>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-mauve text-white rounded-lg font-medium hover:bg-opacity-90 transition shadow-lg flex items-center justify-center">
+                        <span>Sign In</span>
+                    </button>
+                </form>
+                <div id="signInMessage" class="mt-4 text-center text-mauve font-medium hidden"></div>
+                <div class="mt-6 text-center text-sm text-gray-500">
+                    Don't have an account? <a href="#" class="text-mauve hover:underline">Sign up</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profile" class="page-section hidden flex items-center justify-center min-h-[60vh]">
+            <div class="bg-white rounded-2xl shadow-soft p-8 max-w-2xl w-full">
+                <h2 class="text-3xl font-bold gradient-text mb-6 text-center">My Profile</h2>
+                <div id="profile-info" class="mb-8"></div>
+                <div class="flex justify-center">
+                    <button id="edit-info-btn" class="px-6 py-2 bg-mauve text-white rounded-full font-medium hover:bg-opacity-90 transition">Edit Info</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-6 md:mb-0">
+                    <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">FF</span>
+                    </div>
+                    <span class="text-lg font-bold gradient-text">FitFlow</span>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6 mb-6 md:mb-0">
+                    <a href="#" class="text-gray-600 hover:text-mauve transition">About</a>
+                    <a href="#" class="text-gray-600 hover:text-mauve transition">Features</a>
+                    <a href="#" class="text-gray-600 hover:text-mauve transition">Pricing</a>
+                    <a href="#" class="text-gray-600 hover:text-mauve transition">Blog</a>
+                    <a href="#" class="text-gray-600 hover:text-mauve transition">Contact</a>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-magnolia flex items-center justify-center text-mauve hover:bg-mauve hover:text-white transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-magnolia flex items-center justify-center text-mauve hover:bg-mauve hover:text-white transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-magnolia flex items-center justify-center text-mauve hover:bg-mauve hover:text-white transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-200 text-center text-gray-500">
+                <p>© 2023 FitFlow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Page navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show target section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+        }
+
+        // Track authentication state
+        let isLoggedIn = false;
+
+        // Handle navigation clicks
+        document.querySelectorAll('nav a, #mobile-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                // Require login for profile
+                if (targetId === 'profile') {
+                    if (!isLoggedIn) {
+                        showSection('sign-in');
+                    } else {
+                        showSection('profile');
+                        renderProfile();
+                    }
+                } else {
+                    showSection(targetId);
+                }
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Show dashboard by default
+        showSection('dashboard');
+
+        // Handle form submission
+        document.getElementById('planForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            userProfile = data;
+            
+            // Show loading state
+            const submitButton = this.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Generating Plans...';
+            
+            // Simulate API call (replace with actual API call)
+            setTimeout(() => {
+                // Generate sample plans based on user input
+                userPlans = generatePlans(data);
+                
+                // Show generated plans
+                document.getElementById('generatedPlans').classList.remove('hidden');
+                
+                // Reset form
+                submitButton.disabled = false;
+                submitButton.textContent = 'Generate My Plans';
+                
+                // Scroll to plans
+                document.getElementById('generatedPlans').scrollIntoView({ behavior: 'smooth' });
+            }, 2000);
+        });
+
+        function generatePlans(data) {
+            // Generate nutrition plan
+            const nutritionPlan = document.getElementById('nutritionPlan');
+            nutritionPlan.innerHTML = `
+                <div class="bg-magnolia rounded-xl p-4">
+                    <h3 class="font-bold text-lg mb-2">Daily Calorie Target</h3>
+                    <p class="text-2xl font-bold text-mauve">${calculateCalories(data)} calories</p>
+                    <p class="text-sm text-gray-500">Based on your goals and activity level</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-magnolia rounded-xl p-4">
+                        <h4 class="font-medium mb-1">Protein</h4>
+                        <p class="text-xl font-bold text-uranian">${calculateProtein(data)}g</p>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-4">
+                        <h4 class="font-medium mb-1">Carbs</h4>
+                        <p class="text-xl font-bold text-sunset">${calculateCarbs(data)}g</p>
+                    </div>
+                    <div class="bg-magnolia rounded-xl p-4">
+                        <h4 class="font-medium mb-1">Fats</h4>
+                        <p class="text-xl font-bold text-mauve">${calculateFats(data)}g</p>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <h3 class="font-bold text-lg mb-4">Recommended Meal Plan</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-magnolia rounded-xl">
+                            <div>
+                                <h4 class="font-medium">Breakfast</h4>
+                                <p class="text-sm text-gray-600">Protein-rich breakfast with complex carbs</p>
+                            </div>
+                            <span class="text-mauve font-medium">400-500 cal</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-magnolia rounded-xl">
+                            <div>
+                                <h4 class="font-medium">Lunch</h4>
+                                <p class="text-sm text-gray-600">Balanced meal with lean protein and vegetables</p>
+                            </div>
+                            <span class="text-mauve font-medium">500-600 cal</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-magnolia rounded-xl">
+                            <div>
+                                <h4 class="font-medium">Dinner</h4>
+                                <p class="text-sm text-gray-600">Light meal with protein and healthy fats</p>
+                            </div>
+                            <span class="text-mauve font-medium">400-500 cal</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Generate detailed workout plan with images
+            const workoutPlan = document.getElementById('workoutPlan');
+            const detailedWorkouts = [
+                {
+                    day: 'Monday',
+                    name: 'Full Body Strength',
+                    description: 'A compound strength workout targeting all major muscle groups. Includes squats, push-ups, rows, and core work.',
+                    image: 'https://images.unsplash.com/photo-1517960413843-0aee8e2d471c?auto=format&fit=crop&w=500&q=80',
+                    duration: '50 min',
+                    type: 'Strength'
+                },
+                {
+                    day: 'Wednesday',
+                    name: 'HIIT Cardio Blast',
+                    description: 'High-Intensity Interval Training to boost your metabolism and burn calories. Includes sprints, burpees, and jump squats.',
+                    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=500&q=80',
+                    duration: '40 min',
+                    type: 'HIIT/Cardio'
+                },
+                {
+                    day: 'Friday',
+                    name: 'Yoga Flow & Mobility',
+                    description: 'A relaxing yoga session to improve flexibility, balance, and recovery. Includes sun salutations, deep stretches, and breathwork.',
+                    image: 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=500&q=80',
+                    duration: '45 min',
+                    type: 'Yoga/Mobility'
+                }
+            ];
+            workoutPlan.innerHTML = `
+                <div class="grid grid-cols-1 gap-6">
+                    ${detailedWorkouts.map((w, i) => `
+                        <button type="button" class="bg-magnolia rounded-xl p-4 flex flex-col md:flex-row items-center gap-6 shadow-soft w-full text-left hover:shadow-soft-hover transition workout-detail-btn" data-index="${i}">
+                            <img src="${w.image}" alt="${w.name}" class="w-full md:w-48 h-40 object-cover rounded-xl shadow-md mb-4 md:mb-0">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-mauve mb-1">${w.day}: ${w.name}</h3>
+                                <p class="text-gray-700 mb-2">${w.description}</p>
+                                <div class="flex items-center space-x-4 text-sm">
+                                    <span class="px-3 py-1 bg-white rounded-full text-mauve font-medium shadow">${w.duration}</span>
+                                    <span class="px-3 py-1 bg-white rounded-full text-uranian font-medium shadow">${w.type}</span>
+                                </div>
+                            </div>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            // Add click handlers for workout detail
+            setTimeout(() => {
+                document.querySelectorAll('.workout-detail-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = this.getAttribute('data-index');
+                        showWorkoutDetail(detailedWorkouts[idx]);
+                    });
+                });
+            }, 0);
+
+            // Return plans for profile
+            return {
+                profile: data,
+                workouts: detailedWorkouts,
+                calories: calculateCalories(data),
+                protein: calculateProtein(data),
+                carbs: calculateCarbs(data),
+                fats: calculateFats(data)
+            };
+        }
+
+        // Add workout detail section to HTML (if not already present)
+        if (!document.getElementById('workout-detail')) {
+            const detailSection = document.createElement('section');
+            detailSection.id = 'workout-detail';
+            detailSection.className = 'page-section hidden flex items-center justify-center min-h-[60vh]';
+            detailSection.innerHTML = `
+                <div class="bg-white rounded-2xl shadow-soft p-8 max-w-2xl w-full">
+                    <button id="back-to-plan" class="mb-6 text-mauve hover:underline font-medium">← Back to Plan</button>
+                    <div id="workout-detail-content"></div>
+                </div>
+            `;
+            document.querySelector('.container').appendChild(detailSection);
+        }
+
+        // Show workout detail
+        function showWorkoutDetail(workout) {
+            // Example exercises for each workout type
+            const exercisesByType = {
+                'Strength': [
+                    { name: 'Squats', reps: '3 sets x 12 reps', img: 'https://images.unsplash.com/photo-1517960413843-0aee8e2d471c?auto=format&fit=crop&w=400&q=80' },
+                    { name: 'Push-Ups', reps: '3 sets x 15 reps', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=400&q=80' },
+                    { name: 'Bent-Over Rows', reps: '3 sets x 12 reps', img: 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80' },
+                    { name: 'Plank', reps: '3 x 45 sec', img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80' }
+                ],
+                'HIIT/Cardio': [
+                    { name: 'Sprints', reps: '5 x 30 sec', img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80' },
+                    { name: 'Burpees', reps: '4 sets x 12 reps', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=400&q=80' },
+                    { name: 'Jump Squats', reps: '4 sets x 15 reps', img: 'https://images.unsplash.com/photo-1517960413843-0aee8e2d471c?auto=format&fit=crop&w=400&q=80' },
+                    { name: 'Mountain Climbers', reps: '4 x 40 sec', img: 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80' }
+                ],
+                'Yoga/Mobility': [
+                    { name: 'Sun Salutations', reps: '5 rounds', img: 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80' },
+                    { name: 'Downward Dog', reps: '3 x 1 min', img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80' },
+                    { name: 'Pigeon Pose', reps: '3 x 1 min/side', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=400&q=80' },
+                    { name: 'Child\'s Pose', reps: '3 x 2 min', img: 'https://images.unsplash.com/photo-1517960413843-0aee8e2d471c?auto=format&fit=crop&w=400&q=80' }
+                ]
+            };
+            const exercises = exercisesByType[workout.type] || [];
+            const content = `
+                <div class="flex flex-col md:flex-row gap-6 mb-6 items-center">
+                    <img src="${workout.image}" alt="${workout.name}" class="w-full md:w-64 h-48 object-cover rounded-xl shadow-md">
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold gradient-text mb-2">${workout.name}</h2>
+                        <p class="text-gray-700 mb-2">${workout.description}</p>
+                        <div class="flex items-center space-x-4 text-sm mb-2">
+                            <span class="px-3 py-1 bg-mauve text-white rounded-full font-medium shadow">${workout.duration}</span>
+                            <span class="px-3 py-1 bg-uranian text-white rounded-full font-medium shadow">${workout.type}</span>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="text-lg font-semibold mb-4">Exercises</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${exercises.map(ex => `
+                        <div class="bg-magnolia rounded-xl p-4 flex items-center gap-4 shadow">
+                            <img src="${ex.img}" alt="${ex.name}" class="w-20 h-20 object-cover rounded-lg shadow">
+                            <div>
+                                <h4 class="font-bold text-mauve mb-1">${ex.name}</h4>
+                                <p class="text-gray-700 text-sm">${ex.reps}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('workout-detail-content').innerHTML = content;
+            showSection('workout-detail');
+            document.getElementById('back-to-plan').onclick = function() {
+                showSection('personalized-plans');
+            };
+        }
+
+        // Helper functions for calculations
+        function calculateCalories(data) {
+            // Basic BMR calculation (simplified)
+            let bmr;
+            if (data.gender === 'male') {
+                bmr = 10 * data.weight + 6.25 * data.height - 5 * data.age + 5;
+            } else {
+                bmr = 10 * data.weight + 6.25 * data.height - 5 * data.age - 161;
+            }
+
+            // Activity multiplier
+            const activityMultipliers = {
+                'sedentary': 1.2,
+                'light': 1.375,
+                'moderate': 1.55,
+                'very': 1.725,
+                'extra': 1.9
+            };
+
+            let tdee = bmr * activityMultipliers[data.activity];
+
+            // Goal adjustment
+            switch(data.goal) {
+                case 'weight-loss':
+                    return Math.round(tdee - 500);
+                case 'muscle-gain':
+                    return Math.round(tdee + 300);
+                default:
+                    return Math.round(tdee);
+            }
+        }
+
+        function calculateProtein(data) {
+            const weight = parseFloat(data.weight);
+            switch(data.goal) {
+                case 'muscle-gain':
+                    return Math.round(weight * 2.2);
+                case 'weight-loss':
+                    return Math.round(weight * 2);
+                default:
+                    return Math.round(weight * 1.6);
+            }
+        }
+
+        function calculateCarbs(data) {
+            const calories = calculateCalories(data);
+            const protein = calculateProtein(data);
+            const proteinCalories = protein * 4;
+            const fatCalories = calories * 0.25;
+            const carbCalories = calories - proteinCalories - fatCalories;
+            return Math.round(carbCalories / 4);
+        }
+
+        function calculateFats(data) {
+            const calories = calculateCalories(data);
+            return Math.round((calories * 0.25) / 9);
+        }
+
+        function getWorkoutType(data, day) {
+            const workouts = ['Strength Training', 'HIIT', 'Cardio', 'Yoga'];
+            const index = day === 'monday' ? 0 : day === 'wednesday' ? 1 : 2;
+            return workouts[index];
+        }
+
+        // Sign In button functionality
+        document.getElementById('sign-in-btn-desktop').addEventListener('click', function(e) {
+            e.preventDefault();
+            showSection('sign-in');
+        });
+        document.getElementById('sign-in-btn-mobile').addEventListener('click', function(e) {
+            e.preventDefault();
+            showSection('sign-in');
+            document.getElementById('mobile-menu').classList.add('hidden');
+        });
+
+        // Sign In form handling
+        document.getElementById('signInForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const message = document.getElementById('signInMessage');
+            message.textContent = 'Signed in successfully! Redirecting...';
+            message.classList.remove('hidden');
+            isLoggedIn = true;
+            setTimeout(function() {
+                showSection('personalized-plans');
+                message.classList.add('hidden');
+                document.getElementById('signInForm').reset();
+            }, 1200);
+        });
+
+        // Render profile page
+        function renderProfile() {
+            const info = userProfile;
+            const plans = userPlans;
+            const el = document.getElementById('profile-info');
+            if (!info || !plans) {
+                el.innerHTML = `<div class="text-center text-gray-500">No profile info found. Please generate your personalized plan first.</div>`;
+                return;
+            }
+            el.innerHTML = `
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold mb-2 text-mauve">Personal Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><span class="font-medium">Name:</span> <span>${info.name || 'Jane Doe'}</span></div>
+                        <div><span class="font-medium">Email:</span> <span>${info.email || 'jane@example.com'}</span></div>
+                        <div><span class="font-medium">Age:</span> <span>${info.age || '-'}</span></div>
+                        <div><span class="font-medium">Gender:</span> <span>${info.gender || '-'}</span></div>
+                        <div><span class="font-medium">Height:</span> <span>${info.height || '-'} cm</span></div>
+                        <div><span class="font-medium">Weight:</span> <span>${info.weight || '-'} kg</span></div>
+                        <div><span class="font-medium">Goal:</span> <span>${info.goal || '-'}</span></div>
+                        <div><span class="font-medium">Activity Level:</span> <span>${info.activity || '-'}</span></div>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold mb-2 text-mauve">Nutrition Plan</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-magnolia rounded-xl p-4 text-center">
+                            <p class="text-gray-500 text-sm mb-1">Calories</p>
+                            <p class="text-2xl font-bold text-mauve">${plans.calories}</p>
+                        </div>
+                        <div class="bg-magnolia rounded-xl p-4 text-center">
+                            <p class="text-gray-500 text-sm mb-1">Protein</p>
+                            <p class="text-2xl font-bold text-uranian">${plans.protein}g</p>
+                        </div>
+                        <div class="bg-magnolia rounded-xl p-4 text-center">
+                            <p class="text-gray-500 text-sm mb-1">Carbs</p>
+                            <p class="text-2xl font-bold text-sunset">${plans.carbs}g</p>
+                        </div>
+                        <div class="bg-magnolia rounded-xl p-4 text-center">
+                            <p class="text-gray-500 text-sm mb-1">Fats</p>
+                            <p class="text-2xl font-bold text-mauve">${plans.fats}g</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-2 text-mauve">Workout Plan</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        ${plans.workouts.map(w => `
+                            <div class="bg-magnolia rounded-xl p-4 flex items-center gap-4">
+                                <img src="${w.image}" alt="${w.name}" class="w-20 h-20 object-cover rounded-lg shadow">
+                                <div>
+                                    <h4 class="font-bold text-mauve mb-1">${w.day}: ${w.name}</h4>
+                                    <p class="text-gray-700 text-sm mb-1">${w.duration} • ${w.type}</p>
+                                    <p class="text-gray-500 text-xs">${w.description}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Edit Info button handler
+        document.getElementById('edit-info-btn').addEventListener('click', function() {
+            showSection('personalized-plans');
+        });
+
+        // New Post Modal Functionality
+        function showNewPostModal() {
+            document.getElementById('new-post-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideNewPostModal() {
+            document.getElementById('new-post-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            resetNewPostForm();
+        }
+
+        function resetNewPostForm() {
+            document.getElementById('new-post-form').reset();
+            document.getElementById('char-count').textContent = '0/500';
+            document.getElementById('image-preview').classList.add('hidden');
+            document.querySelectorAll('.tag').forEach(tag => tag.classList.remove('selected'));
+        }
+
+        // Character counter for post content
+        document.getElementById('post-content').addEventListener('input', function() {
+            const count = this.value.length;
+            document.getElementById('char-count').textContent = `${count}/500`;
+            
+            if (count > 450) {
+                document.getElementById('char-count').classList.add('text-red-500');
+            } else {
+                document.getElementById('char-count').classList.remove('text-red-500');
+            }
+        });
+
+        // Image preview functionality
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('preview-img').src = e.target.result;
+                    document.getElementById('image-preview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function removeImage() {
+            document.getElementById('post-image').value = '';
+            document.getElementById('image-preview').classList.add('hidden');
+        }
+
+        // Tag selection functionality
+        function toggleTag(tagElement) {
+            tagElement.classList.toggle('selected');
+        }
+
+        // Custom tags input
+        document.getElementById('custom-tags').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && this.value.trim()) {
+                e.preventDefault();
+                const newTag = document.createElement('span');
+                newTag.className = 'tag selected';
+                newTag.textContent = '#' + this.value.trim().replace(/^#/, '');
+                newTag.onclick = function() { toggleTag(this); };
+                
+                // Insert before the custom tags input
+                this.parentNode.insertBefore(newTag, this);
+                this.value = '';
+            }
+        });
+
+        // Form submission
+        document.getElementById('new-post-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const postData = {
+                content: document.getElementById('post-content').value,
+                type: document.querySelector('input[name="post-type"]:checked').value,
+                image: document.getElementById('post-image').files[0],
+                tags: Array.from(document.querySelectorAll('.tag.selected')).map(tag => tag.textContent),
+                timestamp: new Date().toISOString(),
+                author: 'Jane Doe' // In a real app, this would come from user authentication
+            };
+
+            // Validate content
+            if (!postData.content.trim()) {
+                alert('Please enter some content for your post.');
+                return;
+            }
+
+            // Create and add the new post to the Recent Posts section
+            addNewPost(postData);
+            
+            // Hide modal and show success message
+            hideNewPostModal();
+            showPostSuccessMessage();
+        });
+
+        function addNewPost(postData) {
+            const postsContainer = document.querySelector('#community .space-y-6');
+            const newPostHTML = createPostHTML(postData);
+            
+            // Insert the new post at the top
+            postsContainer.insertAdjacentHTML('afterbegin', newPostHTML);
+        }
+
+        function createPostHTML(postData) {
+            const typeEmoji = {
+                'motivation': '💪',
+                'question': '❓',
+                'achievement': '🏆',
+                'tip': '💡'
+            };
+
+            const tagsHTML = postData.tags.map(tag => 
+                `<span class="inline-block px-2 py-1 bg-magnolia text-mauve rounded-full text-xs mr-2">${tag}</span>`
+            ).join('');
+
+            const imageHTML = postData.image ? `
+                <div class="mb-3">
+                    <img src="${URL.createObjectURL(postData.image)}" alt="Post image" class="w-full h-48 object-cover rounded-lg">
+                </div>
+            ` : '';
+
+            return `
+                <div class="flex flex-col md:flex-row gap-4 p-4 hover:bg-magnolia rounded-lg transition">
+                    <div class="md:w-1/6">
+                        <div class="w-16 h-16 rounded-full overflow-hidden bg-gradient-to-r from-mauve to-uranian flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">JD</span>
+                        </div>
+                    </div>
+                    <div class="md:w-5/6">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-bold">${postData.author}</h3>
+                                <p class="text-gray-500 text-sm">Just now</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-500">${typeEmoji[postData.type]} ${postData.type}</span>
+                                <button class="text-gray-400 hover:text-mauve">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M6 10a2 2 0 11-4 0 2 2 0 014 0zM12 10a2 2 0 11-4 0 2 2 0 014 0zM16 12a2 2 0 100-4 2 2 0 000 4z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-3">${postData.content}</p>
+                        ${imageHTML}
+                        <div class="mb-3">
+                            ${tagsHTML}
+                        </div>
+                        <div class="flex space-x-4">
+                            <button class="flex items-center text-gray-500 hover:text-mauve">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                                </svg>
+                                0
+                            </button>
+                            <button class="flex items-center text-gray-500 hover:text-mauve">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                </svg>
+                                0
+                            </button>
+                            <button class="flex items-center text-gray-500 hover:text-mauve">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                </svg>
+                                Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showPostSuccessMessage() {
+            // Create a temporary success message
+            const successMessage = document.createElement('div');
+            successMessage.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            successMessage.innerHTML = `
+                <div class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                    Post created successfully!
+                </div>
+            `;
+            
+            document.body.appendChild(successMessage);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                successMessage.remove();
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('new-post-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideNewPostModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !document.getElementById('new-post-modal').classList.contains('hidden')) {
+                hideNewPostModal();
+            }
+        });
+    </script>
+</body>
+</html>

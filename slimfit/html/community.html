@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Pro | Business Messaging Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Home Page (Default View) -->
+    <div id="home-page" class="flex-center" style="min-height: 100vh; background-color: var(--gray-50);">
+        <div class="container" style="max-width: 1200px; padding: var(--space-xl);">
+            <!-- Hero Section -->
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; margin-bottom: var(--space-xxl);">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <a href="index.html" class="btn btn-outline mr-3" style="text-decoration: none;">
+                            <span>🏠</span>
+                            <span>Back to FitFlow</span>
+                        </a>
+                    </div>
+                    <h1 class="text-title" style="margin-bottom: var(--space-md);">Welcome to SMS Pro</h1>
+                    <p class="text-body" style="margin-bottom: var(--space-lg); color: var(--gray-600);">Your powerful business messaging platform for sending bulk SMS messages, managing contacts, and tracking delivery status.</p>
+                    <div class="flex" style="gap: var(--space-sm);">
+                        <button class="btn btn-primary btn-lg" onclick="showPage('dashboard-layout')">Go to Dashboard</button>
+                        <button class="btn btn-outline btn-lg" onclick="showPage('login-page')">Sign in</button>
+                    </div>
+                </div>
+                <div class="flex-center">
+                    <img src="./SMSPRO.png" alt="SMS Pro Platform" style="max-width: 100%; height: auto;">
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div style="margin-bottom: var(--space-xxl);">
+                <h2 class="text-subtitle" style="text-align: center; margin-bottom: var(--space-xl);">Why Choose SMS Pro?</h2>
+                <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: var(--space-lg);">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="flex-center" style="font-size: 2.5rem; margin-bottom: var(--space-md);">📱</div>
+                            <h3 class="text-lg" style="margin-bottom: var(--space-sm);">Bulk Messaging</h3>
+                            <p class="text-small" style="color: var(--gray-600);">Send messages to multiple recipients at once with our easy-to-use interface.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="flex-center" style="font-size: 2.5rem; margin-bottom: var(--space-md);">📊</div>
+                            <h3 class="text-lg" style="margin-bottom: var(--space-sm);">Real-time Analytics</h3>
+                            <p class="text-small" style="color: var(--gray-600);">Track delivery status and get detailed reports on your messaging campaigns.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="flex-center" style="font-size: 2.5rem; margin-bottom: var(--space-md);">👥</div>
+                            <h3 class="text-lg" style="margin-bottom: var(--space-sm);">Contact Management</h3>
+                            <p class="text-small" style="color: var(--gray-600);">Organize contacts into groups and manage them efficiently.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex-between" style="padding-top: var(--space-xl); border-top: 1px solid var(--gray-200);">
+                <div class="logo">
+                    <span class="logo-icon"><img src="./SMSPRO.png" alt="" style="width: 120px;"></span>
+                </div>
+                <div class="flex" style="gap: var(--space-lg);">
+                    <a href="#" class="text-small" style="color: var(--gray-600);">Terms of Service</a>
+                    <a href="#" class="text-small" style="color: var(--gray-600);">Privacy Policy</a>
+                    <a href="#" class="text-small" style="color: var(--gray-600);">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page (Hidden by default) -->
+    <div id="login-page" class="flex-center" style="min-height: 100vh; background-color: var(--gray-50); display: none;">
+        <div class="card" style="width: 100%; max-width: 440px; padding: var(--space-xl); box-shadow: var(--shadow-lg);">
+            <div style="text-align: center; margin-bottom: var(--space-lg);">
+                <div class="flex justify-center mb-3">
+                    <a href="index.html" class="btn btn-outline btn-sm" style="text-decoration: none;">
+                        <span>🏠</span>
+                        <span>Back to FitFlow</span>
+                    </a>
+                </div>
+                <div class="logo" style="justify-content: center; font-size: var(--text-3xl); margin-bottom: var(--space-sm);">
+                    <span class="logo-icon"><img src="./SMSPRO.png" alt=""></span>
+                </div>
+                <p class="text-body" style="color: var(--gray-600);">Sign in to your account</p>
+            </div>
+            
+            <form>
+                <div class="form-group">
+                    <label for="login-email" class="form-label">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="you@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password" class="form-label">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="••••••••">
+                    <div class="flex-between" style="margin-top: var(--space-xxs);">
+                        <div class="form-check">
+                            <input type="checkbox" id="remember-me" class="form-check-input">
+                            <label for="remember-me" class="form-check-label text-small">Remember me</label>
+                        </div>
+                        <a href="#forgot-password" class="text-small" style="color: var(--primary);">Forgot password?</a>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: var(--space-sm);" onclick="showPage('dashboard-layout')">Sign In</button>
+                
+                <div class="text-center" style="margin-top: var(--space-md);">
+                    <p class="text-small" style="color: var(--gray-600);">Don't have an account? <a href="#signup" onclick="showPage('signup-page')" style="color: var(--primary); font-weight: 500;">Sign up</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Page (Hidden by default) -->
+    <div id="signup-page" class="flex-center" style="min-height: 100vh; background-color: var(--gray-50); display: none;">
+        <div class="card" style="width: 100%; max-width: 440px; padding: var(--space-xl); box-shadow: var(--shadow-lg);">
+            <div style="text-align: center; margin-bottom: var(--space-lg);">
+                <div class="flex justify-center mb-3">
+                    <a href="index.html" class="btn btn-outline btn-sm" style="text-decoration: none;">
+                        <span>🏠</span>
+                        <span>Back to FitFlow</span>
+                    </a>
+                </div>
+                <div class="logo" style="justify-content: center; font-size: var(--text-3xl); margin-bottom: var(--space-sm);">
+                    <span class="logo-icon"><img src="./SMSPRO.png" alt=""></span>
+                </div>
+                <p class="text-body" style="color: var(--gray-600);">Create your business messaging account</p>
+            </div>
+            
+            <form>
+                <div class="form-group">
+                    <label for="signup-name" class="form-label">Full Name</label>
+                    <input type="text" id="signup-name" class="form-control" placeholder="Mahya Hasanpour">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-email" class="form-label">Email Address</label>
+                    <input type="email" id="signup-email" class="form-control" placeholder="you@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-password" class="form-label">Password</label>
+                    <input type="password" id="signup-password" class="form-control" placeholder="••••••••">
+                    <div class="form-text">Minimum 8 characters with at least one number</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-confirm-password" class="form-label">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" class="form-control" placeholder="••••••••">
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" id="terms-agreement" class="form-check-input">
+                        <label for="terms-agreement" class="form-check-label text-small">I agree to the <a href="#terms" style="color: var(--primary);">Terms of Service</a> and <a href="#privacy" style="color: var(--primary);">Privacy Policy</a></label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: var(--space-sm);">Create Account</button>
+                
+                <div class="text-center" style="margin-top: var(--space-md);">
+                    <p class="text-small" style="color: var(--gray-600);">Already have an account? <a href="#login" onclick="showPage('login-page')" style="color: var(--primary); font-weight: 500;">Sign in</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Layout (Hidden by default) -->
+    <div id="dashboard-layout" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-container">
+                <div class="flex-center">
+                    <button class="btn btn-icon mr-2" id="sidebar-toggle">
+                        <span>☰</span>
+                    </button>
+                    <div class="logo">
+                        <span class="logo-icon"><img src="./SMSPRO.png" alt="" style="width: 80px;"></span>
+                    </div>
+                    <a href="index.html" class="btn btn-outline ml-4" style="text-decoration: none;">
+                        <span>🏠</span>
+                        <span>Back to FitFlow</span>
+                    </a>
+                </div>
+                
+                <div class="flex-center">
+                    <div class="header-actions">
+                        <button class="btn btn-icon notification-btn" title="Notifications">
+                            <span class="icon">🔔</span>
+                            <span class="notification-badge">3</span>
+                        </button>
+                        <button class="btn btn-icon chat-btn" title="Messages">
+                            <span class="icon">💬</span>
+                            <span class="chat-badge">2</span>
+                        </button>
+                        <div class="user-dropdown">
+                            <button class="btn user-profile-btn">
+                                <div class="flex-center">
+                                    <div class="user-avatar">MH</div>
+                                    <div class="user-info">
+                                        <span class="user-name">Mahya Hasanpour</span>
+                                        <span class="user-role">Admin</span>
+                                    </div>
+                                    <span class="dropdown-arrow">▼</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-title">Main</div>
+                <a href="#dashboard" class="menu-item active" onclick="showSection('dashboard-section')">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#send-sms" class="menu-item" onclick="showSection('send-sms-section')">
+                    <span class="icon">✉️</span>
+                    <span>Send SMS</span>
+                </a>
+                <a href="#contacts" class="menu-item" onclick="showSection('contacts-section')">
+                    <span class="icon">👥</span>
+                    <span>Contacts</span>
+                    <span class="badge badge-primary">New</span>
+                </a>
+                <a href="#groups" class="menu-item" onclick="showSection('groups-section')">
+                    <span class="icon">🏷️</span>
+                    <span>Groups</span>
+                </a>
+                <a href="#reports" class="menu-item" onclick="showSection('reports-section')">
+                    <span class="icon">📈</span>
+                    <span>Reports</span>
+                </a>
+                <a href="#balance" class="menu-item" onclick="showSection('balance-section')">
+                    <span class="icon">💰</span>
+                    <span>Balance</span>
+                </a>
+                
+                <div class="menu-title">Account</div>
+                <a href="#settings" class="menu-item" onclick="showSection('settings-section')">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+                <a href="#profile" class="menu-item" onclick="showSection('profile-section')">
+                    <span class="icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="#logout" class="menu-item" onclick="showPage('login-page')">
+                    <span class="icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section">
+                <div class="content-header">
+                    <div>
+                        <h1 class="page-title">Dashboard Overview</h1>
+                        <div class="breadcrumb">
+                            <span class="text-small" style="color: var(--gray-500);">Last updated: Today at 12:30 PM</span>
+                        </div>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-outline mr-2">
+                            <span>📊</span>
+                            <span>Export Report</span>
+                        </button>
+                        <button class="btn btn-primary">
+                            <span>✉️</span>
+                            <span>Quick Send</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background-color: var(--primary-light);">
+                                <span style="color: var(--primary);">💰</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <span>↑ 12%</span>
+                            </div>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">1,250</div>
+                            <div class="stat-label">SMS Credits</div>
+                            <div class="stat-info">500 used this month</div>
+                        </div>
+                        <div class="stat-footer">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 60%; background-color: var(--primary);"></div>
+                            </div>
+                            <span class="text-small">60% of monthly quota</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background-color: var(--secondary-light);">
+                                <span style="color: var(--secondary);">📨</span>
+                            </div>
+                            <div class="stat-trend down">
+                                <span>↓ 5%</span>
+                            </div>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">98.5%</div>
+                            <div class="stat-label">Delivery Rate</div>
+                            <div class="stat-info">2,450 messages sent</div>
+                        </div>
+                        <div class="stat-footer">
+                            <div class="delivery-stats">
+                                <span class="badge badge-success">Delivered: 2,413</span>
+                                <span class="badge badge-danger">Failed: 37</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background-color: var(--info-light);">
+                                <span style="color: var(--info);">👥</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <span>↑ 8%</span>
+                            </div>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">1,842</div>
+                            <div class="stat-label">Total Contacts</div>
+                            <div class="stat-info">142 new this month</div>
+                        </div>
+                        <div class="stat-footer">
+                            <div class="contact-distribution">
+                                <span class="badge badge-primary">VIP: 245</span>
+                                <span class="badge badge-primary">Regular: 1,597</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background-color: var(--success-light);">
+                                <span style="color: var(--success);">📅</span>
+                            </div>
+                            <div class="stat-trend neutral">
+                                <span>→ 0%</span>
+                            </div>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">15</div>
+                            <div class="stat-label">Scheduled Messages</div>
+                            <div class="stat-info">Next 24 hours</div>
+                        </div>
+                        <div class="stat-footer">
+                            <button class="btn btn-sm btn-outline" style="width: 100%;">View Schedule</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card activity-chart">
+                        <div class="card-header">
+                            <div class="flex-between" style="width: 100%;">
+                                <h2 class="card-title">Message Activity</h2>
+                                <div class="flex" style="gap: var(--space-sm);">
+                                    <select class="form-control form-control-sm">
+                                        <option>Last 7 days</option>
+                                        <option>Last 30 days</option>
+                                        <option selected>Last 90 days</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-outline">
+                                        <span>⚡</span>
+                                        <span>Analytics</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="height: 300px;">
+                                <div class="chart-placeholder">
+                                    <div class="chart-metrics">
+                                        <div class="metric">
+                                            <div class="metric-value">12.5k</div>
+                                            <div class="metric-label">Total Sent</div>
+                                        </div>
+                                        <div class="metric">
+                                            <div class="metric-value">98.5%</div>
+                                            <div class="metric-label">Success Rate</div>
+                                        </div>
+                                        <div class="metric">
+                                            <div class="metric-value">1.2s</div>
+                                            <div class="metric-label">Avg. Delivery Time</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card recent-activity">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Activity</h2>
+                            <button class="btn btn-sm btn-outline">View All</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon" style="background-color: var(--primary-light);">✉️</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Bulk Message Sent</div>
+                                        <div class="activity-details">Sent to Computer Science group (15 recipients)</div>
+                                        <div class="activity-time">10 minutes ago</div>
+                                    </div>
+                                    <div class="activity-status">
+                                        <span class="badge badge-success">Completed</span>
+                                    </div>
+                                </div>
+
+                                <div class="activity-item">
+                                    <div class="activity-icon" style="background-color: var(--info-light);">👥</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">New Contact Added</div>
+                                        <div class="activity-details">Roghayyeh Tarizadeh added to Clients</div>
+                                        <div class="activity-time">1 hour ago</div>
+                                    </div>
+                                    <div class="activity-status">
+                                        <span class="badge badge-primary">New</span>
+                                    </div>
+                                </div>
+
+                                <div class="activity-item">
+                                    <div class="activity-icon" style="background-color: var(--secondary-light);">📅</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Message Scheduled</div>
+                                        <div class="activity-details">Reminder set for VIP group (24 recipients)</div>
+                                        <div class="activity-time">2 hours ago</div>
+                                    </div>
+                                    <div class="activity-status">
+                                        <span class="badge badge-warning">Pending</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    .stats-grid {
+                        display: grid;
+                        grid-template-columns: repeat(4, 1fr);
+                        gap: var(--space-md);
+                        margin-bottom: var(--space-xl);
+                    }
+
+                    .stat-card {
+                        background: var(--white);
+                        border-radius: var(--radius-lg);
+                        padding: var(--space-md);
+                        box-shadow: var(--shadow-sm);
+                        transition: all var(--transition);
+                    }
+
+                    .stat-card:hover {
+                        transform: translateY(-2px);
+                        box-shadow: var(--shadow-md);
+                    }
+
+                    .stat-header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: var(--space-sm);
+                    }
+
+                    .stat-icon {
+                        width: 48px;
+                        height: 48px;
+                        border-radius: var(--radius);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 1.5rem;
+                    }
+
+                    .stat-trend {
+                        font-size: var(--text-sm);
+                        font-weight: 500;
+                        padding: 4px 8px;
+                        border-radius: var(--radius-sm);
+                    }
+
+                    .stat-trend.up {
+                        color: var(--success);
+                        background-color: rgba(76, 201, 240, 0.1);
+                    }
+
+                    .stat-trend.down {
+                        color: var(--danger);
+                        background-color: rgba(249, 65, 68, 0.1);
+                    }
+
+                    .stat-trend.neutral {
+                        color: var(--info);
+                        background-color: rgba(72, 149, 239, 0.1);
+                    }
+
+                    .stat-content {
+                        margin-bottom: var(--space-sm);
+                    }
+
+                    .stat-value {
+                        font-size: var(--text-2xl);
+                        font-weight: 700;
+                        color: var(--gray-900);
+                        margin-bottom: 4px;
+                    }
+
+                    .stat-label {
+                        font-size: var(--text-sm);
+                        font-weight: 500;
+                        color: var(--gray-600);
+                        margin-bottom: 2px;
+                    }
+
+                    .stat-info {
+                        font-size: var(--text-xs);
+                        color: var(--gray-500);
+                    }
+
+                    .stat-footer {
+                        margin-top: var(--space-sm);
+                    }
+
+                    .progress-bar {
+                        height: 4px;
+                        background-color: var(--gray-100);
+                        border-radius: var(--radius-full);
+                        margin-bottom: 4px;
+                    }
+
+                    .progress {
+                        height: 100%;
+                        border-radius: var(--radius-full);
+                        transition: width var(--transition);
+                    }
+
+                    .delivery-stats, .contact-distribution {
+                        display: flex;
+                        gap: var(--space-xs);
+                    }
+
+                    .dashboard-grid {
+                        display: grid;
+                        grid-template-columns: 2fr 1fr;
+                        gap: var(--space-md);
+                    }
+
+                    .activity-chart {
+                        background: var(--white);
+                        border-radius: var(--radius-lg);
+                        box-shadow: var(--shadow-sm);
+                    }
+
+                    .chart-metrics {
+                        display: flex;
+                        justify-content: space-around;
+                        padding: var(--space-md);
+                    }
+
+                    .metric {
+                        text-align: center;
+                    }
+
+                    .metric-value {
+                        font-size: var(--text-xl);
+                        font-weight: 700;
+                        color: var(--primary);
+                    }
+
+                    .metric-label {
+                        font-size: var(--text-xs);
+                        color: var(--gray-600);
+                    }
+
+                    .activity-list {
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--space-sm);
+                    }
+
+                    .activity-item {
+                        display: flex;
+                        align-items: center;
+                        gap: var(--space-sm);
+                        padding: var(--space-sm);
+                        border-radius: var(--radius);
+                        transition: background-color var(--transition-fast);
+                    }
+
+                    .activity-item:hover {
+                        background-color: var(--gray-50);
+                    }
+
+                    .activity-icon {
+                        width: 40px;
+                        height: 40px;
+                        border-radius: var(--radius);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .activity-content {
+                        flex: 1;
+                    }
+
+                    .activity-title {
+                        font-weight: 500;
+                        color: var(--gray-900);
+                        margin-bottom: 2px;
+                    }
+
+                    .activity-details {
+                        font-size: var(--text-sm);
+                        color: var(--gray-600);
+                        margin-bottom: 2px;
+                    }
+
+                    .activity-time {
+                        font-size: var(--text-xs);
+                        color: var(--gray-500);
+                    }
+
+                    .form-control-sm {
+                        padding: 4px 8px;
+                        font-size: var(--text-sm);
+                    }
+
+                    @media (max-width: 1200px) {
+                        .stats-grid {
+                            grid-template-columns: repeat(2, 1fr);
+                        }
+                        
+                        .dashboard-grid {
+                            grid-template-columns: 1fr;
+                        }
+                    }
+
+                    @media (max-width: 768px) {
+                        .stats-grid {
+                            grid-template-columns: 1fr;
+                        }
+                    }
+                </style>
+            </section>
+
+            <!-- Send SMS Section (Hidden by default) -->
+            <section id="send-sms-section" style="display: none;">
+                <div class="content-header">
+                    <div>
+                        <h1 class="page-title">Send SMS</h1>
+                        <div class="breadcrumb">
+                            <a href="#" onclick="showSection('dashboard-section')">Home</a>
+                            <span class="breadcrumb-separator">/</span>
+                            <span>Send SMS</span>
+                        </div>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-outline" onclick="showModal('templates-modal')">
+                            <span>📋</span>
+                            <span>Templates</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid" style="grid-template-columns: 1fr 2fr; gap: var(--space-md);">
+                    <!-- Contact Selection Panel -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Select Recipients</h2>
+                            <div class="tab-navigation">
+                                <button class="tab-btn active" onclick="switchTab('saved-contacts')">Saved Contacts</button>
+                                <button class="tab-btn" onclick="switchTab('unsaved-contact')">New Number</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <!-- Saved Contacts Tab -->
+                            <div id="saved-contacts-tab" class="tab-content active">
+                                <div class="form-group">
+                                    <div class="search-box">
+                                        <input type="text" class="form-control search-input" id="contact-search" placeholder="Search contacts...">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Or select from groups</label>
+                                    <select class="form-control" id="group-select" onchange="if(this.value) setGroupRecipients(this.value)">
+                                        <option value="">Select a group...</option>
+                                        <option value="vip-clients">VIP Clients</option>
+                                        <option value="team-members">Team Members</option>
+                                        <option value="newsletter-subscribers">Newsletter Subscribers</option>
+                                        <option value="computer-science">Computer Science</option>
+                                    </select>
+                                </div>
+
+                                <div class="contacts-list" style="max-height: 400px; overflow-y: auto;">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 40px;">
+                                                    <input type="checkbox" id="select-all-contacts">
+                                                </th>
+                                                <th>Name</th>
+                                                <th>Phone</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="contacts-table-body">
+                                            <!-- Contacts will be populated here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Unsaved Contact Tab -->
+                            <div id="unsaved-contact-tab" class="tab-content" style="display: none;">
+                                <div class="form-group">
+                                    <label class="form-label">Enter Phone Numbers</label>
+                                    <div class="unsaved-numbers-input">
+                                        <textarea class="form-control" id="unsaved-numbers" rows="4" 
+                                            placeholder="Enter phone numbers (one per line)&#10;Example:&#10;+98 (234) 567-8901&#10;+98 (345) 678-9012"></textarea>
+                                        <div class="form-text">Enter each phone number on a new line. Numbers will be validated before sending.</div>
+                                    </div>
+                                    <button class="btn btn-outline btn-sm" onclick="validateAndAddNumbers()" style="margin-top: var(--space-sm);">
+                                        <span>✓</span>
+                                        <span>Validate Numbers</span>
+                                    </button>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Quick Add</label>
+                                    <div class="quick-add-number">
+                                        <input type="tel" class="form-control" id="quick-add-number" placeholder="+98 (234) 567-8901">
+                                        <button class="btn btn-outline btn-sm" onclick="quickAddNumber()">Add</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="selected-recipients">
+                                <h3 class="text-sm" style="margin-bottom: var(--space-sm);">Selected Recipients</h3>
+                                <div class="recipients-list" id="selected-recipients">
+                                    <!-- Selected recipients will appear here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Message Composer -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Compose Message</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="message-form">
+                                <div class="form-group">
+                                    <label class="form-label">Message</label>
+                                    <textarea class="form-control" id="message-text" rows="6" placeholder="Type your message here..." oninput="updateMessagePreview()"></textarea>
+                                    <div class="message-info">
+                                        <span id="character-count">0/160 characters</span>
+                                        <span id="message-count">1 message</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="message-preview">
+                                    <h3 class="text-sm" style="margin-bottom: var(--space-sm);">Message Preview</h3>
+                                    <div class="preview-card">
+                                        <div class="preview-header">
+                                            <span class="sender-id">SMSPro</span>
+                                            <span class="preview-time">Now</span>
+                                        </div>
+                                        <div class="preview-body" id="message-preview">
+                                            Your message will appear here...
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-top: var(--space-md);">
+                                    <div class="form-group">
+                                        <label class="form-label">Sender ID</label>
+                                        <select class="form-control" id="sender-id">
+                                            <option>SMSPro</option>
+                                            <option>YourCompany</option>
+                                            <option>Custom</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Schedule</label>
+                                        <select class="form-control" id="schedule">
+                                            <option value="now">Send now</option>
+                                            <option value="later">Schedule for later</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="schedule-datetime" id="schedule-datetime" style="display: none;">
+                                    <div class="form-group">
+                                        <label class="form-label">Date & Time</label>
+                                        <input type="datetime-local" class="form-control" id="scheduled-time">
+                                    </div>
+                                </div>
+                                
+                                <div class="flex" style="justify-content: flex-end; margin-top: var(--space-md);">
+                                    <button type="button" class="btn btn-outline mr-2" onclick="saveDraft()">Save Draft</button>
+                                    <button type="button" class="btn btn-primary" onclick="showSendPreview()">Send Message</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Templates Modal -->
+            <div id="templates-modal" class="modal">
+                <div class="modal-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Message Templates</h2>
+                            <button onclick="hideModal('templates-modal')" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-box" style="margin-bottom: var(--space-md);">
+                                <input type="text" class="form-control search-input" placeholder="Search templates...">
+                            </div>
+                            
+                            <div class="templates-list">
+                                <div class="template-item" onclick="useTemplate('Welcome')">
+                                    <h3 class="text-sm">Welcome Message</h3>
+                                    <p class="text-small">Welcome to our service! We\'re excited to have you on board.</p>
+                                </div>
+                                <div class="template-item" onclick="useTemplate('Appointment')">
+                                    <h3 class="text-sm">Appointment Reminder</h3>
+                                    <p class="text-small">Reminder: Your appointment is scheduled for {date} at {time}.</p>
+                                </div>
+                                <div class="template-item" onclick="useTemplate('Payment')">
+                                    <h3 class="text-sm">Payment Reminder</h3>
+                                    <p class="text-small">Friendly reminder: Your payment of {amount} is due on {date}.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contacts Section (Hidden by default) -->
+            <section id="contacts-section" style="display: none;">
+                <div class="content-header">
+                    <div>
+                        <h1 class="page-title">Contacts</h1>
+                        <div class="breadcrumb">
+                            <a href="#" onclick="showSection('dashboard-section')">Home</a>
+                            <span class="breadcrumb-separator">/</span>
+                            <span>Contacts</span>
+                        </div>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" onclick="showModal('add-contact-modal')">
+                            <span>+</span>
+                            <span>Add Contact</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="contact-list-actions">
+                        <div class="search-box">
+                            <input type="text" class="form-control search-input" placeholder="Search contacts...">
+                        </div>
+                        <div class="flex">
+                            <button class="btn btn-outline mr-2">
+                                <span>📋</span>
+                                <span>Import</span>
+                            </button>
+                            <button class="btn btn-outline">
+                                <span>📤</span>
+                                <span>Export</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px;">
+                                        <input type="checkbox">
+                                    </th>
+                                    <th>Name</th>
+                                    <th>Phone Number</th>
+                                    <th>Groups</th>
+                                    <th>Last Message</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>
+                                        <div class="flex-center">
+                                            <div style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-right: var(--space-xs); font-weight: 600;">MH</div>
+                                            <span>Mahya Hasanpour</span>
+                                        </div>
+                                    </td>
+                                    <td>+98 (234) 567-8901</td>
+                                    <td>
+                                        <span class="badge badge-primary">Clients</span>
+                                    </td>
+                                    <td>Today, 10:30 AM</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline mr-1">Edit</button>
+                                        <button class="btn btn-sm btn-outline" onclick="sendMessageToContact('${contact.phone}')">Message</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>
+                                        <div class="flex-center">
+                                            <div style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--info); color: white; display: flex; align-items: center; justify-content: center; margin-right: var(--space-xs); font-weight: 600;">MB</div>
+                                            <span>Maryam Behroozi</span>
+                                        </div>
+                                    </td>
+                                    <td>+98 (345) 678-9012</td>
+                                    <td>
+                                        <span class="badge badge-primary">Team</span>
+                                        <span class="badge badge-primary">VIP</span>
+                                    </td>
+                                    <td>Today, 9:15 AM</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline mr-1">Edit</button>
+                                        <button class="btn btn-sm btn-outline">Message</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>
+                                        <div class="flex-center">
+                                            <div style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--warning); color: white; display: flex; align-items: center; justify-content: center; margin-right: var(--space-xs); font-weight: 600;">RT</div>
+                                            <span>Roghayyeh Tarizadeh</span>
+                                        </div>
+                                    </td>
+                                    <td>+98 (456) 789-0123</td>
+                                    <td>
+                                        <span class="badge badge-primary">Clients</span>
+                                    </td>
+                                    <td>Yesterday, 4:45 PM</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline mr-1">Edit</button>
+                                        <button class="btn btn-sm btn-outline">Message</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <div class="flex-between">
+                            <div class="text-small">
+                                Showing 1 to 10 of 1,842 contacts
+                            </div>
+                            <div class="flex">
+                                <button class="btn btn-sm btn-outline mr-1">Previous</button>
+                                <button class="btn btn-sm btn-outline active mr-1">1</button>
+                                <button class="btn btn-sm btn-outline mr-1">2</button>
+                                <button class="btn btn-sm btn-outline mr-1">3</button>
+                                <button class="btn btn-sm btn-outline">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Groups Section (Hidden by default) -->
+            <section id="groups-section" style="display: none;">
+                <div class="content-header">
+                    <div>
+                        <h1 class="page-title">Contact Groups</h1>
+                        <div class="breadcrumb">
+                            <a href="#" onclick="showSection('dashboard-section')">Home</a>
+                            <span class="breadcrumb-separator">/</span>
+                            <span>Groups</span>
+                        </div>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" onclick="showModal('create-group-modal')">
+                            <span>+</span>
+                            <span>Create Group</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="contact-list-actions">
+                        <div class="search-box">
+                            <input type="text" class="form-control search-input" placeholder="Search groups...">
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Group Name</th>
+                                    <th>Type</th>
+                                    <th>Members</th>
+                                    <th>Last Used</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>VIP Clients</td>
+                                    <td><span class="badge badge-primary">Manual</span></td>
+                                    <td>24</td>
+                                    <td>Today, 10:30 AM</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline mr-1" onclick="editGroup('vip-clients')">Edit</button>
+                                        <button class="btn btn-sm btn-outline mr-1" onclick="showSection('send-sms-section'); setGroupRecipients('vip-clients')">Message</button>
+                                        <button class="btn btn-sm btn-outline" onclick="deleteGroup('vip-clients')">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Team Members</td>
+                                    <td><span class="badge badge-success">Dynamic</span></td>
+                                    <td>12</td>
+                                    <td>Yesterday, 3:15 PM</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline mr-1" onclick="editGroup('team-members')">Edit</button>
+                                        <button class="btn btn-sm btn-outline mr-1" onclick="showSection('send-sms-section'); setGroupRecipients('team-members')">Message</button>
+                                        <button class="btn btn-sm btn-outline" onclick="deleteGroup('team-members')">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Newsletter Subscribers</td>
+                                    <td><span class="badge badge-primary">Manual</span></td>
+                                    <td>1,245</td>
+                                    <td>May 12, 2023</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline mr-1" onclick="editGroup('newsletter-subscribers')">Edit</button>
+                                        <button class="btn btn-sm btn-outline mr-1" onclick="showSection('send-sms-section'); setGroupRecipients('newsletter-subscribers')">Message</button>
+                                        <button class="btn btn-sm btn-outline" onclick="deleteGroup('newsletter-subscribers')">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Computer Science</td>
+                                    <td><span class="badge badge-primary">Manual</span></td>
+                                    <td>0</td>
+                                    <td>Just now</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline mr-1" onclick="editGroup('computer-science')">Edit</button>
+                                        <button class="btn btn-sm btn-outline mr-1" onclick="showSection('send-sms-section'); setGroupRecipients('computer-science')">Message</button>
+                                        <button class="btn btn-sm btn-outline" onclick="deleteGroup('computer-science')">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <div class="flex-between">
+                            <div class="text-small">
+                                Showing 1 to 3 of 3 groups
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section (Hidden by default) -->
+            <section id="reports-section" style="display: none;">
+                <div class="content-header">
+                    <div>
+                        <h1 class="page-title">Reports</h1>
+                        <div class="breadcrumb">
+                            <a href="#" onclick="showSection('dashboard-section')">Home</a>
+                            <span class="breadcrumb-separator">/</span>
+                            <span>Reports</span>
+                        </div>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-outline">
+                            <span>📤</span>
+                            <span>Export</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="flex-between">
+                            <h2 class="card-title">SMS Analytics</h2>
+                            <select class="form-control" style="width: 200px;">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option selected>Last 90 days</option>
+                                <option>This year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-placeholder" style="height: 400px;">
+                            Detailed Analytics Chart Visualization
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-top: var(--space-md);">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Delivery Status</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-placeholder" style="height: 300px;">
+                                Delivery Status Pie Chart
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Top Recipients</h2>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Recipient</th>
+                                        <th>Messages</th>
+                                        <th>Last Sent</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>+98 (234) 567-8901</td>
+                                        <td>48</td>
+                                        <td>Today, 10:30 AM</td>
+                                    </tr>
+                                    <tr>
+                                        <td>+98 (345) 678-9012</td>
+                                        <td>32</td>
+                                        <td>Today, 9:15 AM</td>
+                                    </tr>
+                                    <tr>
+                                        <td>+98 (456) 789-0123</td>
+                                        <td>28</td>
+                                        <td>Yesterday, 4:45 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td>+98 (567) 890-1234</td>
+                                        <td>24</td>
+                                        <td>Yesterday, 2:30 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td>+98 (678) 901-2345</td>
+                                        <td>18</td>
+                                        <td>May 12, 3:45 PM</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Balance Section (Hidden by default) -->
+            <section id="balance-section" style="display: none;">
+                <div class="content-header">
+                    <div>
+                        <h1 class="page-title">Balance</h1>
+                        <div class="breadcrumb">
+                            <a href="#" onclick="showSection('dashboard-section')">Home</a>
+                            <span class="breadcrumb-separator">/</span>
+                            <span>Balance</span>
+                        </div>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" onclick="showModal('add-funds-modal')">
+                            <span>+</span>
+                            <span>Add Funds</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid" style="grid-template-columns: 2fr 1fr; gap: var(--space-md);">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Current Balance</h2>
+                        </div>
+                        <div class="card-body">
+                            <div style="text-align: center; padding: var(--space-xl) 0;">
+                                <div style="font-size: var(--text-5xl); font-weight: 700; color: var(--primary); margin-bottom: var(--space-sm);">1,250</div>
+                                <div style="font-size: var(--text-lg); color: var(--gray-600); margin-bottom: var(--space-lg);">SMS Credits Available</div>
+                                <div style="max-width: 400px; margin: 0 auto;">
+                                    <div class="flex-between" style="margin-bottom: var(--space-sm);">
+                                        <span>Plan:</span>
+                                        <span style="font-weight: 500;">Pay As You Go</span>
+                                    </div>
+                                    <div class="flex-between" style="margin-bottom: var(--space-sm);">
+                                        <span>Credits Used:</span>
+                                        <span style="font-weight: 500;">750 this month</span>
+                                    </div>
+                                    <div class="flex-between">
+                                        <span>Estimated Remaining:</span>
+                                        <span style="font-weight: 500;">~1 month</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Plans & Top-Up</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="plan-selector">
+                                <label class="form-label">Choose Plan Type</label>
+                                <select class="form-control" id="plan-type" onchange="updatePlanOptions()">
+                                    <option value="pay-as-you-go">Pay As You Go</option>
+                                    <option value="monthly">Monthly Subscription</option>
+                                    <option value="custom">Custom Plan</option>
+                                </select>
+                            </div>
+
+                            <!-- Pay As You Go Options -->
+                            <div id="pay-as-you-go-options" class="plan-options">
+                                <div class="plan-card" onclick="selectPlan('basic', 500, 5)">
+                                    <div class="plan-name">Basic</div>
+                                    <div class="plan-credits">500 Credits</div>
+                                    <div class="plan-price">$5.00</div>
+                                    <div class="plan-rate">1¢ per message</div>
+                                </div>
+                                <div class="plan-card" onclick="selectPlan('standard', 1000, 9.50)">
+                                    <div class="plan-name">Standard</div>
+                                    <div class="plan-credits">1,000 Credits</div>
+                                    <div class="plan-price">$9.50</div>
+                                    <div class="plan-rate">0.95¢ per message</div>
+                                    <div class="plan-badge">Popular</div>
+                                </div>
+                                <div class="plan-card" onclick="selectPlan('premium', 2500, 22.50)">
+                                    <div class="plan-name">Premium</div>
+                                    <div class="plan-credits">2,500 Credits</div>
+                                    <div class="plan-price">$22.50</div>
+                                    <div class="plan-rate">0.9¢ per message</div>
+                                </div>
+                            </div>
+
+                            <!-- Monthly Subscription Options -->
+                            <div id="monthly-options" class="plan-options" style="display: none;">
+                                <div class="plan-card" onclick="selectPlan('monthly-basic', 5000, 45)">
+                                    <div class="plan-name">Monthly Basic</div>
+                                    <div class="plan-credits">5,000 Credits/month</div>
+                                    <div class="plan-price">$45/month</div>
+                                    <div class="plan-rate">0.9¢ per message</div>
+                                </div>
+                                <div class="plan-card" onclick="selectPlan('monthly-pro', 10000, 85)">
+                                    <div class="plan-name">Monthly Pro</div>
+                                    <div class="plan-credits">10,000 Credits/month</div>
+                                    <div class="plan-price">$85/month</div>
+                                    <div class="plan-rate">0.85¢ per message</div>
+                                    <div class="plan-badge">Best Value</div>
+                                </div>
+                            </div>
+
+                            <!-- Custom Plan Options -->
+                            <div id="custom-options" class="plan-options" style="display: none;">
+                                <div class="form-group">
+                                    <label class="form-label">Number of Credits</label>
+                                    <input type="number" class="form-control" id="custom-credits" min="100" step="100" value="1000" oninput="updateCustomPlan()">
+                                </div>
+                                <div class="custom-plan-details">
+                                    <div class="detail-row">
+                                        <span>Rate per message:</span>
+                                        <span id="custom-rate">0.95¢</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span>Total Price:</span>
+                                        <span id="custom-price">$9.50</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="selected-plan-summary" id="selected-plan-summary" style="display: none;">
+                                <h3 class="text-sm">Selected Plan</h3>
+                                <div class="summary-details">
+                                    <div class="detail-row">
+                                        <span>Plan:</span>
+                                        <span id="summary-plan-name">-</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span>Credits:</span>
+                                        <span id="summary-credits">-</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span>Price:</span>
+                                        <span id="summary-price">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" style="width: 100%; margin-top: var(--space-md);" onclick="proceedToPayment()">
+                                Proceed to Payment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                .plan-options {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--space-sm);
+                    margin-top: var(--space-md);
+                }
+
+                .plan-card {
+                    padding: var(--space-md);
+                    border: 1px solid var(--gray-200);
+                    border-radius: var(--radius);
+                    cursor: pointer;
+                    transition: all var(--transition);
+                    position: relative;
+                    background-color: var(--white);
+                }
+
+                .plan-card:hover {
+                    border-color: var(--primary);
+                    transform: translateY(-2px);
+                    box-shadow: var(--shadow-md);
+                }
+
+                .plan-card.selected {
+                    border-color: var(--primary);
+                    background-color: var(--primary-light);
+                }
+
+                .plan-name {
+                    font-weight: 600;
+                    color: var(--gray-900);
+                    margin-bottom: var(--space-xs);
+                }
+
+                .plan-credits {
+                    color: var(--gray-600);
+                    font-size: var(--text-sm);
+                    margin-bottom: var(--space-xs);
+                }
+
+                .plan-price {
+                    font-size: var(--text-xl);
+                    font-weight: 700;
+                    color: var(--primary);
+                    margin-bottom: var(--space-xs);
+                }
+
+                .plan-rate {
+                    font-size: var(--text-xs);
+                    color: var(--gray-500);
+                }
+
+                .plan-badge {
+                    position: absolute;
+                    top: -10px;
+                    right: var(--space-sm);
+                    background-color: var(--primary);
+                    color: var(--white);
+                    font-size: var(--text-xs);
+                    padding: 4px 8px;
+                    border-radius: var(--radius-sm);
+                    font-weight: 500;
+                }
+
+                .custom-plan-details {
+                    background-color: var(--gray-50);
+                    padding: var(--space-sm);
+                    border-radius: var(--radius);
+                    margin-top: var(--space-sm);
+                }
+
+                .detail-row {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: var(--space-xs);
+                    font-size: var(--text-sm);
+                }
+
+                .detail-row:last-child {
+                    margin-bottom: 0;
+                }
+
+                .selected-plan-summary {
+                    margin-top: var(--space-md);
+                    padding: var(--space-sm);
+                    background-color: var(--primary-light);
+                    border-radius: var(--radius);
+                }
+
+                .summary-details {
+                    margin-top: var(--space-xs);
+                }
+                </style>
+
+                <script>
+                function updatePlanOptions() {
+                    const planType = document.getElementById('plan-type').value;
+                    document.getElementById('pay-as-you-go-options').style.display = planType === 'pay-as-you-go' ? 'block' : 'none';
+                    document.getElementById('monthly-options').style.display = planType === 'monthly' ? 'block' : 'none';
+                    document.getElementById('custom-options').style.display = planType === 'custom' ? 'block' : 'none';
+                    
+                    // Reset selected plan
+                    document.querySelectorAll('.plan-card').forEach(card => card.classList.remove('selected'));
+                    document.getElementById('selected-plan-summary').style.display = 'none';
+                }
+
+                function selectPlan(planName, credits, price) {
+                    // Remove selection from all plans
+                    document.querySelectorAll('.plan-card').forEach(card => card.classList.remove('selected'));
+                    
+                    // Add selection to clicked plan
+                    event.currentTarget.classList.add('selected');
+                    
+                    // Update summary
+                    document.getElementById('summary-plan-name').textContent = planName;
+                    document.getElementById('summary-credits').textContent = credits + ' Credits';
+                    document.getElementById('summary-price').textContent = '$' + price.toFixed(2);
+                    document.getElementById('selected-plan-summary').style.display = 'block';
+                }
+
+                function updateCustomPlan() {
+                    const credits = parseInt(document.getElementById('custom-credits').value) || 0;
+                    let rate = 0.01; // Base rate: 1¢ per message
+                    
+                    // Apply volume discounts
+                    if (credits >= 10000) rate = 0.008;
+                    else if (credits >= 5000) rate = 0.009;
+                    else if (credits >= 1000) rate = 0.0095;
+                    
+                    const totalPrice = credits * rate;
+                    
+                    document.getElementById('custom-rate').textContent = (rate * 100).toFixed(2) + '¢';
+                    document.getElementById('custom-price').textContent = '$' + totalPrice.toFixed(2);
+                    
+                    // Update summary
+                    document.getElementById('summary-plan-name').textContent = 'Custom Plan';
+                    document.getElementById('summary-credits').textContent = credits + ' Credits';
+                    document.getElementById('summary-price').textContent = '$' + totalPrice.toFixed(2);
+                    document.getElementById('selected-plan-summary').style.display = 'block';
+                }
+
+                function proceedToPayment() {
+                    const planName = document.getElementById('summary-plan-name').textContent;
+                    const credits = document.getElementById('summary-credits').textContent;
+                    const price = document.getElementById('summary-price').textContent;
+                    
+                    if (planName === '-') {
+                        alert('Please select a plan first');
+                        return;
+                    }
+                    
+                    showModal('payment-modal');
+                    document.getElementById('payment-plan-name').textContent = planName;
+                    document.getElementById('payment-credits').textContent = credits;
+                    document.getElementById('payment-amount').textContent = price;
+                }
+                </script>
+
+                <!-- Payment Modal -->
+                <div id="payment-modal" class="modal">
+                    <div class="modal-content" style="max-width: 440px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Complete Purchase</h2>
+                                <button onclick="hideModal('payment-modal')" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                            </div>
+                            <div class="card-body">
+                                <div class="payment-summary">
+                                    <h3 class="text-sm" style="margin-bottom: var(--space-sm);">Order Summary</h3>
+                                    <div class="detail-row">
+                                        <span>Plan:</span>
+                                        <span id="payment-plan-name">-</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span>Credits:</span>
+                                        <span id="payment-credits">-</span>
+                                    </div>
+                                    <div class="detail-row" style="font-weight: 600;">
+                                        <span>Total Amount:</span>
+                                        <span id="payment-amount">-</span>
+                                    </div>
+                                </div>
+
+                                <div style="margin: var(--space-md) 0; border-top: 1px solid var(--gray-200);"></div>
+
+                                <form id="payment-form">
+                                    <div class="form-group">
+                                        <label class="form-label">Card Number</label>
+                                        <input type="text" class="form-control" placeholder="1234 5678 9012 3456" required>
+                                    </div>
+                                    
+                                    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+                                        <div class="form-group">
+                                            <label class="form-label">Expiry Date</label>
+                                            <input type="text" class="form-control" placeholder="MM/YY" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">CVV</label>
+                                            <input type="text" class="form-control" placeholder="123" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Name on Card</label>
+                                        <input type="text" class="form-control" placeholder="John Doe" required>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-md);" onclick="processPayment(event)">
+                                        Complete Purchase
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                function processPayment(event) {
+                    event.preventDefault();
+                    
+                    // Simulate payment processing
+                    const btn = event.target;
+                    const originalText = btn.innerHTML;
+                    btn.disabled = true;
+                    btn.innerHTML = 'Processing...';
+                    
+                    setTimeout(() => {
+                        hideModal('payment-modal');
+                        alert('Payment successful! Credits have been added to your account.');
+                        
+                        // Reset form
+                        btn.disabled = false;
+                        btn.innerHTML = originalText;
+                        document.getElementById('payment-form').reset();
+                        
+                        // Update balance (in a real app, this would come from the server)
+                        const credits = parseInt(document.getElementById('payment-credits').textContent) || 0;
+                        const currentBalance = 1250; // This would come from the server
+                        const newBalance = currentBalance + credits;
+                        
+                        // Update displayed balance
+                        document.querySelector('.stat-value').textContent = newBalance.toLocaleString();
+                    }, 2000);
+                }
+                </script>
+
+                <div class="card" style="margin-top: var(--space-md);">
+                    <div class="card-header">
+                        <h2 class="card-title">Transaction History</h2>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>May 15, 2023</td>
+                                    <td>SMS Credit Purchase</td>
+                                    <td>+98,000</td>
+                                    <td>1,250</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>May 10, 2023</td>
+                                    <td>SMS Usage</td>
+                                    <td>-50</td>
+                                    <td>250</td>
+                                    <td><span class="badge badge-success">Processed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>May 1, 2023</td>
+                                    <td>SMS Credit Purchase</td>
+                                    <td>+300</td>
+                                    <td>300</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Apr 25, 2023</td>
+                                    <td>SMS Usage</td>
+                                    <td>-120</td>
+                                    <td>0</td>
+                                    <td><span class="badge badge-success">Processed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Apr 20, 2023</td>
+                                    <td>SMS Credit Purchase</td>
+                                    <td>+500</td>
+                                    <td>500</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#view-all" class="btn btn-link">View all transactions →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section (Hidden by default) -->
+            <section id="settings-section" style="display: none;">
+                <div class="content-header">
+                    <div>
+                        <h1 class="page-title">Settings</h1>
+                        <div class="breadcrumb">
+                            <a href="#" onclick="showSection('dashboard-section')">Home</a>
+                            <span class="breadcrumb-separator">/</span>
+                            <span>Settings</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Account Settings</h2>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="form-group">
+                                <label class="form-label">Default Sender ID</label>
+                                <input type="text" class="form-control" value="SMSPro">
+                                <div class="form-text">This will be used as the default sender name for your messages</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">SMS Character Encoding</label>
+                                <select class="form-control">
+                                    <option>Automatic (recommended)</option>
+                                    <option>GSM 7-bit (most compatible)</option>
+                                    <option>Unicode (supports all characters)</option>
+                                </select>
+                                <div class="form-text">Automatic will choose the best encoding based on your message content</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Delivery Reports</label>
+                                <select class="form-control">
+                                    <option>Enabled (recommended)</option>
+                                    <option>Disabled</option>
+                                </select>
+                                <div class="form-text">Receive delivery confirmations for your messages</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="form-check">
+                                    <input type="checkbox" id="save-sent-messages" class="form-check-input" checked>
+                                    <label for="save-sent-messages" class="form-check-label">Save copies of sent messages</label>
+                                </div>
+                            </div>
+                            
+                            <div class="flex" style="justify-content: flex-end; margin-top: var(--space-md);">
+                                <button type="button" class="btn btn-outline mr-2">Reset</button>
+                                <button type="submit" class="btn btn-primary">Save Settings</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: var(--space-md);">
+                    <div class="card-header">
+                        <h2 class="card-title">API Integration</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label class="form-label">API Key</label>
+                            <div class="flex">
+                                <input type="text" class="form-control" value="sk_live_51Hx...JQz" readonly>
+                                <button class="btn btn-outline" style="margin-left: var(--space-xs);">Copy</button>
+                                <button class="btn btn-outline" style="margin-left: var(--space-xs);">Regenerate</button>
+                            </div>
+                            <div class="form-text">Keep your API key secure and don't share it publicly</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Webhook URL</label>
+                            <div class="flex">
+                                <input type="url" class="form-control" placeholder="https://yourdomain.com/webhook">
+                                <button class="btn btn-outline" style="margin-left: var(--space-xs);">Test</button>
+                            </div>
+                            <div class="form-text">We'll send delivery reports to this URL in real-time</div>
+                        </div>
+                        
+                        <div class="flex" style="justify-content: flex-end; margin-top: var(--space-md);">
+                            <button type="button" class="btn btn-primary">View API Documentation</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section (Hidden by default) -->
+            <section id="profile-section" style="display: none;">
+                <div class="content-header">
+                    <div>
+                        <h1 class="page-title">Profile</h1>
+                        <div class="breadcrumb">
+                            <a href="#" onclick="showSection('dashboard-section')">Home</a>
+                            <span class="breadcrumb-separator">/</span>
+                            <span>Profile</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Personal Information</h2>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div style="display: flex; margin-bottom: var(--space-md);">
+                                <div style="margin-right: var(--space-md);">
+                                    <div style="width: 120px; height: 120px; border-radius: 50%; background-color: var(--gray-100); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-sm); overflow: hidden;">
+                                        <div style="font-size: 3rem; color: var(--gray-400);">👤</div>
+                                    </div>
+                                    <button class="btn btn-outline" style="width: 100%;">Change Photo</button>
+                                </div>
+                                
+                                <div style="flex: 1;">
+                                    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md);">
+                                        <div class="form-group">
+                                            <label class="form-label">First Name</label>
+                                            <input type="text" class="form-control" value="Mahya">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Last Name</label>
+                                            <input type="text" class="form-control" value="Hasanpour">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" value="Mahya.Hasanpour@example.com">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" value="+98 (234) 567-8901">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Company</label>
+                                <input type="text" class="form-control" value="CS group.">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Address</label>
+                                <input type="text" class="form-control" placeholder="Street Address" value="Daneshgah st. , Tabriz " style="margin-bottom: var(--space-xs);">
+                                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+                                    <input type="text" class="form-control" placeholder="City" value="Tabriz">
+                                    <input type="text" class="form-control" placeholder="State/Region" value="Tehran">
+                                </div>
+                                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-top: var(--space-xs);">
+                                    <input type="text" class="form-control" placeholder="Postal Code" value="94107">
+                                    <select class="form-control">
+                                        <option>Tehran</option>
+                                        <option>Tabriz</option>
+                                        <option>Shiraz</option>
+                                        <option selected>Mashhad</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="flex" style="justify-content: flex-end; margin-top: var(--space-md);">
+                                <button type="button" class="btn btn-outline mr-2">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: var(--space-md);">
+                    <div class="card-header">
+                        <h2 class="card-title">Change Password</h2>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="form-group">
+                                <label class="form-label">Current Password</label>
+                                <input type="password" class="form-control" placeholder="Enter your current password">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">New Password</label>
+                                <input type="password" class="form-control" placeholder="Enter your new password">
+                                <div class="form-text">Minimum 8 characters with at least one number</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Confirm New Password</label>
+                                <input type="password" class="form-control" placeholder="Confirm your new password">
+                            </div>
+                            
+                            <div class="flex" style="justify-content: flex-end; margin-top: var(--space-md);">
+                                <button type="submit" class="btn btn-primary">Change Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Create Group Modal -->
+    <div id="create-group-modal" class="modal">
+        <div class="modal-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Create New Group</h2>
+                    <button onclick="hideModal('create-group-modal')" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                </div>
+                <div class="card-body">
+                    <form id="group-form">
+                        <div class="form-group">
+                            <label class="form-label">Group Name</label>
+                            <input type="text" class="form-control" id="group-name" placeholder="e.g., VIP Clients">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Group Type</label>
+                            <select class="form-control" id="group-type">
+                                <option value="manual">Manual Group (add contacts individually)</option>
+                                <option value="dynamic">Dynamic Group (based on filters)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" id="manual-group-section">
+                            <label class="form-label">Add Contacts</label>
+                            <div class="recipients-tags" id="group-contacts-tags">
+                                <!-- Contacts will be added here as tags -->
+                            </div>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="group-contact-search" placeholder="Search contacts to add">
+                                <button type="button" class="btn btn-outline" onclick="showContactSelection()">Browse Contacts</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" id="dynamic-group-section" style="display: none;">
+                            <label class="form-label">Filter Criteria</label>
+                            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+                                <select class="form-control">
+                                    <option>Field</option>
+                                    <option>Name</option>
+                                    <option>Phone</option>
+                                    <option>Group</option>
+                                    <option>Last Message</option>
+                                </select>
+                                <select class="form-control">
+                                    <option>Condition</option>
+                                    <option>contains</option>
+                                    <option>Hasanpours not contain</option>
+                                    <option>is exactly</option>
+                                    <option>is not</option>
+                                </select>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Value">
+                            <button type="button" class="btn btn-outline btn-sm" style="margin-top: var(--space-xs);">+ Add Filter</button>
+                        </div>
+                        
+                        <div class="flex" style="justify-content: flex-end; margin-top: var(--space-md);">
+                            <button type="button" class="btn btn-outline mr-2" onclick="hideModal('create-group-modal')">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Group</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Contact Modal -->
+    <div id="add-contact-modal" class="modal">
+        <div class="modal-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Add New Contact</h2>
+                    <button onclick="hideModal('add-contact-modal')" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                </div>
+                <div class="card-body">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="contact-name" placeholder="Mahya Hasanpour" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="contact-phone" placeholder="+98 (234) 567-8901" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Groups</label>
+                            <div id="contact-groups" style="display: flex; flex-direction: column; gap: var(--space-xs);">
+                                <div class="form-check">
+                                    <input type="checkbox" id="group-clients" class="form-check-input" value="Clients">
+                                    <label for="group-clients" class="form-check-label">Clients</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" id="group-team" class="form-check-input" value="Team">
+                                    <label for="group-team" class="form-check-label">Team</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" id="group-vip" class="form-check-input" value="VIP">
+                                    <label for="group-vip" class="form-check-label">VIP</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" id="group-cs" class="form-check-input" value="Computer Science">
+                                    <label for="group-cs" class="form-check-label">Computer Science</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex" style="justify-content: flex-end; margin-top: var(--space-md);">
+                            <button type="button" class="btn btn-outline mr-2" onclick="hideModal('add-contact-modal')">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Add Contact</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple JavaScript for page/section switching (would normally be in a separate file) -->
+    <script>
+        // Simple page navigation function
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = ['home-page', 'login-page', 'dashboard-layout'];
+            pages.forEach(id => {
+                const page = document.getElementById(id);
+                if (page) page.style.display = 'none';
+            });
+
+            // Show the requested page
+            const page = document.getElementById(pageId);
+            if (page) {
+                if (pageId === 'dashboard-layout') {
+                    page.style.display = 'block';
+                    // Show dashboard components
+                    const header = document.querySelector('.header');
+                    const sidebar = document.querySelector('.sidebar');
+                    const mainContent = document.querySelector('.main-content');
+                    if (header) header.style.display = 'flex';
+                    if (sidebar) sidebar.style.display = 'block';
+                    if (mainContent) mainContent.style.display = 'block';
+                    showSection('dashboard-section');
+                } else {
+                    page.style.display = 'flex';
+                    // Hide dashboard components
+                    const header = document.querySelector('.header');
+                    const sidebar = document.querySelector('.sidebar');
+                    const mainContent = document.querySelector('.main-content');
+                    if (header) header.style.display = 'none';
+                    if (sidebar) sidebar.style.display = 'none';
+                    if (mainContent) mainContent.style.display = 'none';
+                }
+            }
+        }
+
+        // Initialize page and add event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show home page by default
+            showPage('home-page');
+
+            // Add click handlers for navigation buttons
+            document.querySelectorAll('button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const onclick = this.getAttribute('onclick');
+                    if (onclick && onclick.includes('showPage')) {
+                        e.preventDefault();
+                        const pageId = onclick.match(/'([^']+)'/)[1];
+                        showPage(pageId);
+                    }
+                });
+            });
+
+            // Add form submission handler
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    showPage('dashboard-layout');
+                });
+            }
+        });
+
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('main.main-content > section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show the requested section
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.style.display = 'block';
+            }
+            
+            // Update active menu item
+            const menuItems = document.querySelectorAll('.sidebar-menu a');
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('onclick').includes(sectionId)) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // Data storage
+        let contacts = [
+            { id: 1, name: 'Mahya Hasanpour', phone: '+98 (234) 567-8901', groups: ['Clients'] },
+            { id: 2, name: 'Maryam Behroozi', phone: '+98 (345) 678-9012', groups: ['Team', 'VIP'] },
+            { id: 3, name: 'Roghayyeh Tarizadeh', phone: '+98 (456) 789-0123', groups: ['Clients'] }
+        ];
+
+        let groups = [
+            { id: 'vip-clients', name: 'VIP Clients', type: 'manual', members: ['+98 (234) 567-8901', '+98 (345) 678-9012'] },
+            { id: 'team-members', name: 'Team Members', type: 'dynamic', members: ['+98 (555) 123-4567', '+98 (555) 987-6543'] },
+            { id: 'newsletter-subscribers', name: 'Newsletter Subscribers', type: 'manual', members: ['+98 (800) 123-4567', '+98 (800) 987-6543'] },
+            { id: 'computer-science', name: 'Computer Science', type: 'manual', members: [] }
+        ];
+
+        // Function to refresh contacts list
+        function refreshContactsList() {
+            const tbody = document.querySelector('#contacts-section table tbody');
+            tbody.innerHTML = '';
+            
+            contacts.forEach(contact => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="checkbox" onchange="toggleContactSelection(${contact.id})"></td>
+                    <td>
+                        <div class="flex-center">
+                            <div style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-right: var(--space-xs); font-weight: 600;">${contact.name.substring(0, 2).toUpperCase()}</div>
+                            <span>${contact.name}</span>
+                        </div>
+                    </td>
+                    <td>${contact.phone}</td>
+                    <td>${contact.groups.map(group => `<span class="badge badge-primary">${group}</span>`).join(' ')}</td>
+                    <td>Today, 10:30 AM</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline mr-1" onclick="editContact(${contact.id})">Edit</button>
+                        <button class="btn btn-sm btn-outline" onclick="sendMessageToContact('${contact.phone}')">Message</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Function to refresh groups list
+        function refreshGroupsList() {
+            const tbody = document.querySelector('#groups-section table tbody');
+            tbody.innerHTML = '';
+            
+            groups.forEach(group => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${group.name}</td>
+                    <td><span class="badge badge-${group.type === 'manual' ? 'primary' : 'success'}">${group.type}</span></td>
+                    <td>${group.members.length}</td>
+                    <td>Today, 10:30 AM</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline mr-1" onclick="editGroup('${group.id}')">Edit</button>
+                        <button class="btn btn-sm btn-outline mr-1" onclick="sendMessageToGroup('${group.id}')">Message</button>
+                        <button class="btn btn-sm btn-outline" onclick="deleteGroup('${group.id}')">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Function to add a new contact
+        function addContact(name, phone, groups) {
+            const newContact = {
+                id: contacts.length + 1,
+                name,
+                phone,
+                groups: groups || []
+            };
+            contacts.push(newContact);
+            refreshContactsList();
+            hideModal('add-contact-modal');
+        }
+
+        // Function to create a new group
+        function createGroup(name, type, members) {
+            const newGroup = {
+                id: name.toLowerCase().replace(/\s+/g, '-'),
+                name,
+                type,
+                members: members || []
+            };
+            groups.push(newGroup);
+            refreshGroupsList();
+            hideModal('create-group-modal');
+        }
+
+        // Function to send message to a contact
+        function sendMessageToContact(phone) {
+            showSection('send-sms-section');
+            const recipientsField = document.querySelector('.recipients-field');
+            const tag = document.createElement('div');
+            tag.className = 'recipient-tag';
+            tag.innerHTML = `<span>${phone}</span><span class="recipient-tag-remove" onclick="this.parentElement.remove()">×</span>`;
+            recipientsField.querySelector('.recipients-tags').appendChild(tag);
+        }
+
+        // Function to send message to a group
+        function sendMessageToGroup(groupId) {
+            showSection('send-sms-section');
+            const group = groups.find(g => g.id === groupId);
+            const recipientsField = document.querySelector('.recipients-field');
+            recipientsField.querySelector('.recipients-tags').innerHTML = '';
+            
+            group.members.forEach(phone => {
+                const tag = document.createElement('div');
+                tag.className = 'recipient-tag';
+                tag.innerHTML = `<span>${phone}</span><span class="recipient-tag-remove" onclick="this.parentElement.remove()">×</span>`;
+                recipientsField.querySelector('.recipients-tags').appendChild(tag);
+            });
+        }
+
+        // Function to handle sending a message
+        function sendMessage() {
+            const message = document.querySelector('.sms-composer textarea').value;
+            const recipients = Array.from(document.querySelectorAll('.recipient-tag span:first-child')).map(span => span.textContent);
+            
+            if (recipients.length === 0) {
+                alert('Please add at least one recipient');
+                return;
+            }
+            
+            if (!message.trim()) {
+                alert('Please enter a message');
+                return;
+            }
+            
+            // Simulate sending message
+            alert(`Message sent to ${recipients.length} recipient(s):\n\n${message}`);
+            
+            // Clear the form
+            document.querySelector('.sms-composer textarea').value = '';
+            document.querySelector('.recipients-tags').innerHTML = '';
+        }
+
+        // Toggle sidebar on mobile
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        });
+        
+        // Simulate login (in a real app, this would be after successful authentication)
+        function login() {
+            showPage('dashboard-layout');
+            return false; // Prevent form submission for this demo
+        }
+        
+        // Group management functions
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function editGroup(groupId) {
+            const group = groups.find(g => g.id === groupId);
+            showModal('create-group-modal');
+            document.getElementById('group-name').value = group.name;
+            document.getElementById('group-type').value = group.type;
+            // Additional code would populate the form with existing group data
+        }
+
+        function deleteGroup(groupId) {
+            if (confirm(`Are you sure you want to delete this group?`)) {
+                groups = groups.filter(g => g.id !== groupId);
+                refreshGroupsList();
+            }
+        }
+
+        // Handle group form submission
+        document.getElementById('group-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const groupName = document.getElementById('group-name').value;
+            const groupType = document.getElementById('group-type').value;
+            const members = Array.from(document.querySelectorAll('#group-contacts-tags .recipient-tag span:first-child'))
+                .map(span => span.textContent);
+            
+            createGroup(groupName, groupType, members);
+        });
+
+        // Handle contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const phone = document.getElementById('contact-phone').value;
+            const groups = Array.from(document.querySelectorAll('#contact-groups input:checked'))
+                .map(input => input.value);
+            
+            addContact(name, phone, groups);
+        });
+
+        // Function to update the contacts table
+        function updateContactsTable() {
+            const tbody = document.getElementById('contacts-table-body');
+            tbody.innerHTML = '';
+            
+            // Get all contacts from the contacts array
+            contacts.forEach(contact => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="checkbox" onchange="toggleContactSelection(${contact.id})"></td>
+                    <td>
+                        <div class="flex-center">
+                            <div style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-right: var(--space-xs); font-weight: 600;">${contact.name.substring(0, 2).toUpperCase()}</div>
+                            <span>${contact.name}</span>
+                        </div>
+                    </td>
+                    <td>${contact.phone}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Function to search contacts
+        function searchContacts(query) {
+            const searchInput = document.getElementById('contact-search');
+            const tbody = document.getElementById('contacts-table-body');
+            const rows = tbody.getElementsByTagName('tr');
+            
+            query = query.toLowerCase();
+            
+            for (let row of rows) {
+                const name = row.getElementsByTagName('td')[1].textContent.toLowerCase();
+                const phone = row.getElementsByTagName('td')[2].textContent.toLowerCase();
+                
+                if (name.includes(query) || phone.includes(query)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+        }
+
+        // Function to select all contacts
+        function selectAllContacts() {
+            const selectAllCheckbox = document.getElementById('select-all-contacts');
+            const checkboxes = document.querySelectorAll('#contacts-table-body input[type="checkbox"]');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAllCheckbox.checked;
+                if (selectAllCheckbox.checked) {
+                    toggleContactSelection(parseInt(checkbox.getAttribute('onchange').match(/\d+/)[0]));
+                }
+            });
+        }
+
+        // Add event listeners for contact search and select all
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize contacts table
+            updateContactsTable();
+            
+            // Add search functionality
+            const searchInput = document.getElementById('contact-search');
+            searchInput.addEventListener('input', function() {
+                searchContacts(this.value);
+            });
+            
+            // Add select all functionality
+            const selectAllCheckbox = document.getElementById('select-all-contacts');
+            selectAllCheckbox.addEventListener('change', selectAllContacts);
+            
+            // Refresh contacts table when switching to send SMS section
+            document.querySelector('a[onclick="showSection(\'send-sms-section\')"]').addEventListener('click', function() {
+                updateContactsTable();
+            });
+        });
+
+        // Function to toggle contact selection
+        function toggleContactSelection(contactId) {
+            const contact = contacts.find(c => c.id === contactId);
+            const selectedRecipients = document.getElementById('selected-recipients');
+            
+            if (contact) {
+                const existingRecipient = selectedRecipients.querySelector(`[data-contact-id="${contactId}"]`);
+                
+                if (existingRecipient) {
+                    existingRecipient.remove();
+                } else {
+                    const recipientTag = document.createElement('div');
+                    recipientTag.className = 'recipient-tag';
+                    recipientTag.setAttribute('data-contact-id', contactId);
+                    recipientTag.innerHTML = `
+                        <span>${contact.name} (${contact.phone})</span>
+                        <span class="recipient-tag-remove" onclick="removeRecipient(${contactId})">×</span>
+                    `;
+                    selectedRecipients.appendChild(recipientTag);
+                }
+            }
+        }
+
+        // Function to remove a recipient
+        function removeRecipient(contactId) {
+            const recipientTag = document.querySelector(`.recipient-tag[data-contact-id="${contactId}"]`);
+            if (recipientTag) {
+                recipientTag.remove();
+            }
+            const checkbox = document.querySelector(`input[type="checkbox"][onchange="toggleContactSelection(${contactId})"]`);
+            if (checkbox) {
+                checkbox.checked = false;
+            }
+        }
+
+        // Function to update message preview and character count
+        function updateMessagePreview() {
+            const messageText = document.getElementById('message-text').value;
+            const preview = document.getElementById('message-preview');
+            const charCount = document.getElementById('character-count');
+            const messageCount = document.getElementById('message-count');
+            
+            // Update preview
+            preview.textContent = messageText || 'Your message will appear here...';
+            
+            // Update character count
+            const length = messageText.length;
+            charCount.textContent = `${length}/160 characters`;
+            
+            // Update message count
+            const count = Math.ceil(length / 160);
+            messageCount.textContent = `${count} message${count > 1 ? 's' : ''}`;
+        }
+
+        // Function to use a template
+        function useTemplate(templateName) {
+            const templates = {
+                'Welcome': 'Welcome to our service! We\'re excited to have you on board.',
+                'Appointment': 'Reminder: Your appointment is scheduled for {date} at {time}.',
+                'Payment': 'Friendly reminder: Your payment of {amount} is due on {date}.'
+            };
+            
+            document.getElementById('message-text').value = templates[templateName];
+            updateMessagePreview();
+            hideModal('templates-modal');
+        }
+
+        // Function to save draft
+        function saveDraft() {
+            const message = document.getElementById('message-text').value;
+            const recipients = Array.from(document.querySelectorAll('.recipient-tag'))
+                .map(tag => tag.querySelector('span').textContent);
+            
+            // In a real app, this would save to local storage or a database
+            alert('Draft saved successfully!');
+        }
+
+        // Handle schedule selection
+        document.getElementById('schedule').addEventListener('change', function() {
+            const scheduleDatetime = document.getElementById('schedule-datetime');
+            scheduleDatetime.style.display = this.value === 'later' ? 'block' : 'none';
+        });
+
+        // Function to show send preview
+        function showSendPreview() {
+            const message = document.getElementById('message-text').value;
+            const recipients = Array.from(document.querySelectorAll('.recipient-tag'))
+                .map(tag => tag.querySelector('span').textContent);
+            const senderId = document.getElementById('sender-id').value;
+            const scheduleType = document.getElementById('schedule').value;
+            const scheduledTime = document.getElementById('scheduled-time').value;
+            
+            if (recipients.length === 0) {
+                alert('Please select at least one recipient');
+                return;
+            }
+            
+            if (!message.trim()) {
+                alert('Please enter a message');
+                return;
+            }
+
+            if (scheduleType === 'later' && !scheduledTime) {
+                alert('Please select a date and time for scheduled message');
+                return;
+            }
+            
+            // Update preview modal content
+            const previewRecipients = document.getElementById('preview-recipients');
+            previewRecipients.innerHTML = recipients.map(recipient => `
+                <div class="recipient-tag">
+                    <span>${recipient}</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('preview-message').textContent = message;
+            document.getElementById('preview-sender').textContent = senderId;
+
+            // Add schedule information if scheduled for later
+            const scheduleInfo = document.getElementById('preview-schedule-info');
+            if (scheduleType === 'later') {
+                const scheduledDateTime = new Date(scheduledTime);
+                const formattedDate = scheduledDateTime.toLocaleString('en-US', { 
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                scheduleInfo.innerHTML = `
+                    <div class="schedule-preview">
+                        <span class="schedule-icon">📅</span>
+                        <span>Scheduled for: ${formattedDate}</span>
+                    </div>
+                `;
+                scheduleInfo.style.display = 'block';
+            } else {
+                scheduleInfo.style.display = 'none';
+            }
+            
+            showModal('send-preview-modal');
+        }
+
+        // Function to confirm and send message
+        function confirmSendMessage() {
+            const message = document.getElementById('message-text').value;
+            const recipients = Array.from(document.querySelectorAll('.recipient-tag'))
+                .map(tag => tag.querySelector('span').textContent);
+            const scheduleType = document.getElementById('schedule').value;
+            const scheduledTime = document.getElementById('scheduled-time').value;
+            
+            // Create confirmation message
+            let confirmationMessage;
+            if (scheduleType === 'later') {
+                const scheduledDateTime = new Date(scheduledTime);
+                const formattedDate = scheduledDateTime.toLocaleString('en-US', { 
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                confirmationMessage = `Message scheduled successfully!\n\nYour message will be sent to ${recipients.length} recipient(s) on ${formattedDate}`;
+            } else {
+                confirmationMessage = `Message sent successfully to ${recipients.length} recipient(s)!`;
+            }
+            
+            // Show confirmation
+            alert(confirmationMessage);
+            
+            // Clear the form
+            clearMessageForm();
+            
+            // Hide the preview modal
+            hideModal('send-preview-modal');
+        }
+
+        // Function to clear the message form
+        function clearMessageForm() {
+            // Clear message text
+            document.getElementById('message-text').value = '';
+            
+            // Clear selected recipients
+            document.getElementById('selected-recipients').innerHTML = '';
+            
+            // Reset sender ID
+            document.getElementById('sender-id').value = 'SMSPro';
+            
+            // Reset schedule
+            document.getElementById('schedule').value = 'now';
+            document.getElementById('schedule-datetime').style.display = 'none';
+            document.getElementById('scheduled-time').value = '';
+            
+            // Uncheck all contact checkboxes
+            const checkboxes = document.querySelectorAll('#contacts-table-body input[type="checkbox"]');
+            checkboxes.forEach(checkbox => checkbox.checked = false);
+            
+            // Update message preview
+            updateMessagePreview();
+        }
+
+        // Add these new functions to your existing JavaScript
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabId + '-tab').style.display = 'block';
+            document.querySelector(`[onclick="switchTab('${tabId}')"]`).classList.add('active');
+        }
+
+        function validateAndAddNumbers() {
+            const numbersText = document.getElementById('unsaved-numbers').value;
+            const numbers = numbersText.split('\n').filter(n => n.trim());
+            
+            // Simple validation - you can make this more sophisticated
+            const validNumbers = numbers.filter(n => {
+                // Basic phone number validation
+                return /^\+?[\d\s-()]{10,}$/.test(n.trim());
+            });
+            
+            if (validNumbers.length === 0) {
+                alert('No valid phone numbers found. Please check the format and try again.');
+                return;
+            }
+            
+            // Add valid numbers to selected recipients
+            const selectedRecipients = document.getElementById('selected-recipients');
+            validNumbers.forEach(number => {
+                const recipientTag = document.createElement('div');
+                recipientTag.className = 'recipient-tag';
+                recipientTag.innerHTML = `
+                    <span>${number.trim()}</span>
+                    <span class="recipient-tag-remove" onclick="this.parentElement.remove()">×</span>
+                `;
+                selectedRecipients.appendChild(recipientTag);
+            });
+            
+            // Clear the textarea
+            document.getElementById('unsaved-numbers').value = '';
+            
+            // Show success message
+            alert(`Added ${validNumbers.length} valid number(s) to recipients.`);
+        }
+
+        function quickAddNumber() {
+            const number = document.getElementById('quick-add-number').value.trim();
+            
+            if (!number) {
+                alert('Please enter a phone number.');
+                return;
+            }
+            
+            // Basic validation
+            if (!/^\+?[\d\s-()]{10,}$/.test(number)) {
+                alert('Please enter a valid phone number.');
+                return;
+            }
+            
+            // Add to selected recipients
+            const selectedRecipients = document.getElementById('selected-recipients');
+            const recipientTag = document.createElement('div');
+            recipientTag.className = 'recipient-tag';
+            recipientTag.innerHTML = `
+                <span>${number}</span>
+                <span class="recipient-tag-remove" onclick="this.parentElement.remove()">×</span>
+            `;
+            selectedRecipients.appendChild(recipientTag);
+            
+            // Clear the input
+            document.getElementById('quick-add-number').value = '';
+        }
+    </script>
+
+    <style>
+    /* Add these styles to your existing CSS */
+    .message-info {
+        display: flex;
+        justify-content: space-between;
+        margin-top: var(--space-xs);
+        font-size: var(--text-xs);
+        color: var(--gray-600);
+    }
+
+    .message-preview {
+        margin-top: var(--space-md);
+        padding: var(--space-md);
+        background-color: var(--gray-50);
+        border-radius: var(--radius);
+    }
+
+    .preview-card {
+        background-color: var(--white);
+        border-radius: var(--radius);
+        padding: var(--space-sm);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .preview-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: var(--space-xs);
+        font-size: var(--text-xs);
+    }
+
+    .sender-id {
+        color: var(--primary);
+        font-weight: 500;
+    }
+
+    .preview-time {
+        color: var(--gray-500);
+    }
+
+    .preview-body {
+        font-size: var(--text-sm);
+        line-height: 1.5;
+    }
+
+    .templates-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+
+    .template-item {
+        padding: var(--space-sm);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+    }
+
+    .template-item:hover {
+        background-color: var(--gray-50);
+        border-color: var(--primary);
+    }
+
+    .selected-recipients {
+        margin: var(--space-md) 0;
+        padding: var(--space-sm);
+        background-color: var(--gray-50);
+        border-radius: var(--radius);
+    }
+
+    .recipients-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+    }
+
+    .contacts-list {
+        margin-top: var(--space-md);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius);
+        overflow: hidden;
+    }
+
+    .contacts-list table {
+        margin: 0;
+    }
+
+    .contacts-list th {
+        background-color: var(--gray-50);
+        padding: var(--space-sm) var(--space-md);
+        font-weight: 500;
+        text-align: left;
+    }
+
+    .contacts-list td {
+        padding: var(--space-sm) var(--space-md);
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .contacts-list tr:last-child td {
+        border-bottom: none;
+    }
+
+    .contacts-list tr:hover {
+        background-color: var(--gray-50);
+    }
+
+    .search-box {
+        position: relative;
+        margin-bottom: var(--space-md);
+    }
+
+    .search-box .search-input {
+        padding-left: 2.5rem;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239299a3' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: left 0.75rem center;
+        background-size: 16px 16px;
+    }
+
+    .selected-recipients {
+        background-color: var(--gray-50);
+        padding: var(--space-sm);
+        border-radius: var(--radius);
+        margin: var(--space-md) 0;
+    }
+
+    .recipient-tag {
+        display: inline-flex;
+        align-items: center;
+        background-color: var(--primary-light);
+        color: var(--primary);
+        padding: var(--space-xxs) var(--space-xs);
+        border-radius: var(--radius-sm);
+        margin-right: var(--space-xs);
+        margin-bottom: var(--space-xs);
+    }
+
+    .recipient-tag-remove {
+        margin-left: var(--space-xs);
+        cursor: pointer;
+        color: var(--primary-dark);
+    }
+
+    .recipient-tag-remove:hover {
+        color: var(--danger);
+    }
+
+    .preview-section {
+        margin-bottom: var(--space-md);
+    }
+
+    .recipients-preview {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        margin-bottom: var(--space-md);
+    }
+
+    .message-preview-card {
+        background-color: var(--white);
+        border-radius: var(--radius);
+        padding: var(--space-sm);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: var(--space-md);
+    }
+
+    .message-details {
+        background-color: var(--gray-50);
+        border-radius: var(--radius);
+        padding: var(--space-sm);
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: var(--space-xs);
+    }
+
+    .detail-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .detail-label {
+        color: var(--gray-600);
+    }
+
+    .detail-value {
+        font-weight: 500;
+        color: var(--gray-800);
+    }
+
+    /* Updated Sidebar Styles */
+    .sidebar {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        height: 60px;
+        background-color: var(--white);
+        border-bottom: 1px solid var(--gray-200);
+        overflow-x: auto;
+        z-index: 90;
+        transition: all var(--transition);
+        padding: 0 var(--space-md);
+        display: flex;
+        align-items: center;
+    }
+
+    .sidebar-menu {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: 0;
+        height: 100%;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .menu-item {
+        display: flex;
+        align-items: center;
+        padding: var(--space-sm) var(--space-md);
+        border-radius: var(--radius);
+        color: var(--gray-700);
+        transition: all var(--transition-fast);
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        height: 100%;
+    }
+
+    .menu-item:hover {
+        background-color: var(--gray-50);
+        color: var(--primary);
+    }
+
+    .menu-item.active {
+        background-color: var(--primary-light);
+        color: var(--primary);
+        font-weight: 500;
+        position: relative;
+    }
+
+    .menu-item.active::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background-color: var(--primary);
+        border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .menu-item .icon {
+        margin-right: var(--space-xs);
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: inherit;
+    }
+
+    .menu-item .badge {
+        margin-left: var(--space-xs);
+        background-color: var(--primary-light);
+        color: var(--primary);
+        padding: 2px 6px;
+        border-radius: var(--radius-sm);
+        font-size: var(--text-xs);
+        font-weight: 500;
+    }
+
+    /* Adjust main content for horizontal sidebar */
+    .main-content {
+        margin-top: calc(var(--header-height) + 60px);
+        margin-left: 0;
+    }
+
+    /* Responsive Sidebar */
+    @media (max-width: 1024px) {
+        .sidebar {
+            transform: translateX(-100%);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .sidebar.active {
+            transform: translateX(0);
+        }
+    }
+
+    /* Scrollbar Styles */
+    .sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+        background: var(--gray-100);
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: var(--gray-300);
+        border-radius: var(--radius);
+    }
+
+    .sidebar::-webkit-scrollbar-thumb:hover {
+        background: var(--gray-400);
+    }
+
+    /* Add these styles for the schedule preview */
+    .schedule-preview {
+        background-color: var(--primary-light);
+        color: var(--primary);
+        padding: var(--space-sm);
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin-top: var(--space-md);
+    }
+
+    .schedule-icon {
+        font-size: 1.2em;
+    }
+
+    #preview-schedule-info {
+        margin-top: var(--space-md);
+    }
+
+    .tab-navigation {
+        display: flex;
+        gap: var(--space-xs);
+        margin-top: var(--space-sm);
+        border-bottom: 1px solid var(--gray-200);
+        padding-bottom: var(--space-xs);
+    }
+
+    .tab-btn {
+        padding: var(--space-xs) var(--space-sm);
+        border-radius: var(--radius) var(--radius) 0 0;
+        color: var(--gray-600);
+        font-size: var(--text-sm);
+        font-weight: 500;
+        transition: all var(--transition-fast);
+        border-bottom: 2px solid transparent;
+    }
+
+    .tab-btn.active {
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+        background-color: var(--primary-light);
+    }
+
+    .tab-btn:hover {
+        color: var(--primary);
+        background-color: var(--gray-50);
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    .quick-add-number {
+        display: flex;
+        gap: var(--space-xs);
+    }
+
+    .unsaved-numbers-input textarea {
+        font-family: monospace;
+        resize: vertical;
+    }
+
+    .validation-result {
+        margin-top: var(--space-xs);
+        padding: var(--space-xs);
+        border-radius: var(--radius);
+        font-size: var(--text-sm);
+    }
+
+    .validation-result.valid {
+        background-color: var(--success-light);
+        color: var(--success);
+    }
+
+    .validation-result.invalid {
+        background-color: var(--danger-light);
+        color: var(--danger);
+    }
+    </style>
+
+    <!-- Send Message Preview Modal -->
+    <div id="send-preview-modal" class="modal">
+        <div class="modal-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Message Preview</h2>
+                    <button onclick="hideModal('send-preview-modal')" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                </div>
+                <div class="card-body">
+                    <div class="preview-section">
+                        <h3 class="text-sm" style="margin-bottom: var(--space-sm);">Recipients</h3>
+                        <div class="recipients-preview" id="preview-recipients">
+                            <!-- Recipients will be shown here -->
+                        </div>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <h3 class="text-sm" style="margin-bottom: var(--space-sm);">Message</h3>
+                        <div class="message-preview-card">
+                            <div class="preview-header">
+                                <span class="sender-id" id="preview-sender">SMSPro</span>
+                                <span class="preview-time">Now</span>
+                            </div>
+                            <div class="preview-body" id="preview-message">
+                                <!-- Message will be shown here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="preview-schedule-info" class="preview-section" style="display: none;">
+                        <!-- Schedule information will be shown here -->
+                    </div>
+                    
+                    <div class="flex" style="justify-content: flex-end; margin-top: var(--space-md);">
+                        <button type="button" class="btn btn-outline mr-2" onclick="hideModal('send-preview-modal')">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="confirmSendMessage()">
+                            <span id="send-button-text">Send Message</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
